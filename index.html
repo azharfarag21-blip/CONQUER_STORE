@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">أكاديمية Coach Azhar | الحساب الذهني ومعداد السوروبان</title>
+    <!-- Google Fonts: Cairo, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navyDeep: '#0B132B',
+                        navyCard: '#1C2541',
+                        emeraldRich: '#0F766E',
+                        goldWarm: '#F59E0B',
+                        creamCanvas: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        body[data-lang="en"] {
+            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+        }
+
+        /* 7-Rod Soroban Wooden Frame */
+        .soroban-frame {
+            background: linear-gradient(145deg, #2D1B0E 0%, #1A0F07 100%);
+            border: 8px solid #59371E;
+            box-shadow: 0 22px 45px -12px rgba(11, 19, 43, 0.45), inset 0 2px 8px rgba(255, 255, 255, 0.12);
+        }
+
+        .soroban-well {
+            background: linear-gradient(180deg, #FFFDF7 0%, #F3E8D2 100%);
+            box-shadow: inset 0 4px 12px rgba(15, 23, 42, 0.16);
+        }
+
+        .soroban-beam {
+            background: linear-gradient(180deg, #6B4427 0%, #462B16 55%, #2D1A0C 100%);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        .soroban-rod {
+            background: linear-gradient(90deg, #94A3B8 0%, #F1F5F9 45%, #64748B 100%);
+            box-shadow: 1px 0 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Soroban Bead: Click/Tap + Smooth Pointer Drag */
+        .soroban-bead {
+            width: 52px;
+            height: 27px;
+            border-radius: 14px / 11px;
+            cursor: grab;
+            position: relative;
+            touch-action: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 4px 7px rgba(0, 0, 0, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 4px rgba(0, 0, 0, 0.32);
+        }
+
+        .soroban-bead.dragging {
+            cursor: grabbing;
+            transition: none;
+            filter: brightness(1.12);
+            z-index: 30;
+        }
+
+        .soroban-bead::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 5px;
+            right: 5px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.36);
+            transform: translateY(-50%);
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        /* Heaven Bead (Value 5) */
+        .bead-heaven {
+            background: linear-gradient(180deg, #F59E0B 0%, #D97706 55%, #92400E 100%);
+        }
+        .bead-heaven.active {
+            background: linear-gradient(180deg, #FBBF24 0%, #EA580C 55%, #9A3412 100%);
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.72);
+        }
+
+        /* Earth Bead (Value 1) */
+        .bead-earth {
+            background: linear-gradient(180deg, #9A3412 0%, #7C2D12 55%, #431407 100%);
+        }
+        .bead-earth.active {
+            background: linear-gradient(180deg, #10B981 0%, #0F766E 55%, #115E59 100%);
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.42), inset 0 2px 4px rgba(255, 255, 255, 0.68);
+        }
+
+        @keyframes flashAppear {
+            0% { transform: scale(0.86); opacity: 0.35; }
+            60% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .flash-appear {
+            animation: flashAppear 0.18s ease-out forwards;
+        }
+
+        @keyframes popCelebrate {
+            0% { transform: scale(0.75); opacity: 0; }
+            70% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-celebrate {
+            animation: popCelebrate 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes floatGlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .float-glow {
+            animation: floatGlow 2.4s ease-in-out infinite;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-certificate, #printable-certificate * {
+                visibility: visible;
+            }
+            #printable-certificate {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body data-lang="ar" class="antialiased selection:bg-amber-300 selection:text-navyDeep">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-navyDeep/95 backdrop-blur-md border-b border-amber-400/20 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-3 group min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-navyDeep font-black text-xl shadow-md shadow-amber-500/25 group-hover:scale-105 transition-transform shrink-0">
+                    🧮
+                </div>
+                <div class="truncate">
+                    <div class="flex items-center gap-2">
+                        <span id="nav-brand" class="text-base sm:text-xl font-black tracking-tight text-white truncate">أكاديمية Coach Azhar</span>
+                        <span id="nav-tag" class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-extrabold rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">
+                            حساب ذهني
+                        </span>
+                    </div>
+                    <p id="nav-sub" class="text-[11px] text-slate-300 hidden sm:block truncate">تنمية الذكاء ومعداد السوروبان التفاعلي</p>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-200">
+                <a id="link-benefits" href="#benefits" class="hover:text-amber-300 transition-colors">فوائد الحساب الذهني</a>
+                <a id="link-abacus" href="#soroban-section" class="hover:text-amber-300 transition-colors">معداد الـ 7 أعمدة</a>
+                <a id="link-arena" href="#arena-section" class="hover:text-amber-300 transition-colors">الوميض والجوائز</a>
+                <a id="link-contact" href="#booking-section" class="hover:text-amber-300 transition-colors">الحجز والتواصل</a>
+            </nav>
+
+            <!-- Points Badge, Language Toggle & Direct WhatsApp -->
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="#rewards-board" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-amber-400/30 text-amber-300 font-mono text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-colors">
+                    <span>⭐</span>
+                    <span id="nav-points-badge" dir="ltr">0</span>
+                </a>
+
+                <button id="lang-toggle-btn" onclick="toggleLanguage()" title="تبديل اللغة / Switch Language"
+                        class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navyDeep font-black text-xs sm:text-sm shadow-sm transition-all active:scale-95 flex items-center gap-1.5">
+                    <span>🌐</span>
+                    <span id="lang-btn-text">EN</span>
+                </button>
+
+                <a id="nav-wa-btn" href="https://wa.me/201023101605?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Coach%20Azhar!%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%A7%D9%84%D8%B0%D9%87%D9%86%D9%8A." target="_blank"
+                   class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition-all">
+                    <span>💬</span>
+                    <span dir="ltr" class="font-mono">01023101605</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative bg-gradient-to-b from-navyDeep via-navyCard to-navyDeep text-white overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div class="absolute -top-24 right-1/4 w-96 h-96 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-start">
+                    <div id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs sm:text-sm font-extrabold">
+                        <span>✨</span> برنامج تفاعلي متكامل مع Coach Azhar
+                    </div>
+
+                    <h1 id="hero-title" class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+                        اكتشف قوة الحساب الذهني مع <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300">Coach Azhar</span>
+                    </h1>
+
+                    <p id="hero-desc" class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        نعلّم الأطفال الحساب الذهني ومعداد السوروبان (7 أعمدة) بأسلوب مشوّق يجمع بين اللعب والوميض الذهني والستيكرات التحفيزية، خطوة بخطوة من المستوى 0 حتى الأصدقاء الخمسة والعشرة مع Coach Azhar.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a id="hero-btn-abacus" href="#soroban-section" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-navyDeep font-black text-sm sm:text-base shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5">
+                            جرّب العداد بالسحب أو النقر 🧮
+                        </a>
+                        <a id="hero-btn-games" href="#arena-section" class="px-6 py-3.5 rounded-2xl bg-emerald-600/25 hover:bg-emerald-600/35 border border-emerald-400/40 text-emerald-200 font-extrabold text-sm sm:text-base transition-all">
+                            اجمع النقاط والستيكرات ⚡
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coach Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/5 backdrop-blur-md border border-amber-400/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-2xl">
+                        <div class="flex items-center gap-3.5 border-b border-white/10 pb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0">
+                                👩‍🏫
+                            </div>
+                            <div>
+                                <h2 id="trainer-card-title" class="font-extrabold text-lg text-white">المدربة Coach Azhar</h2>
+                                <p id="trainer-card-sub" class="text-xs text-amber-300 font-semibold">منهج متدرج + نظام ستيكرات وجوائز الأبطال</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-slate-100">
+                            <li id="trainer-item-1" class="flex items-center gap-2.5 bg-black/25 p-3 rounded-2xl border border-white/5">
+                                <span>🖐️</span>
+                                <span>معداد <strong>7 أعمدة</strong> يعمل بالسحب المباشر باللمس والماوس أو بالضغط مع صوت الخرزات.</span>
+                            </li>
+                            <li id="trainer-item-2" class="flex items-center gap-2.5 bg-black/25 p-3 rounded-2xl border border-white/5">
+                                <span>🎁</span>
+                                <span>كل إجابة صحيحة = <strong>1 نقطة</strong>! افتح ستيكر 10، ستيكر 50، كأس 100، والهدية الخفية عند 500 نقطة.</span>
+                            </li>
+                        </ul>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <a href="tel:01023101605" class="py-3 px-3 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                                <span id="hero-call-lbl">📞 اتصال:</span>
+                                <span dir="ltr" class="font-mono text-white">01023101605</span>
+                            </a>
+                            <a id="hero-wa-link" href="https://wa.me/201023101605" target="_blank" class="py-3 px-3 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                                <span id="hero-wa-lbl">💬 واتساب:</span>
+                                <span dir="ltr" class="font-mono text-white">+201023101605</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 1: COGNITIVE BENEFITS ==================== -->
+    <section id="benefits" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span id="benefits-pill" class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+                لماذا يتعلم الأطفال الحساب الذهني؟
+            </span>
+            <h2 id="benefits-heading" class="text-3xl sm:text-4xl font-black text-navyDeep mt-3">
+                فوائد الحساب الذهني مع Coach Azhar
+            </h2>
+            <p id="benefits-sub" class="text-slate-600 text-base mt-2">
+                تدريب السوروبان ينمّي مهارات عقلية حقيقية تدعم تفوق الطفل في المدرسة والحياة اليومية.
+            </p>
+        </div>
+
+        <div id="benefits-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Populated via JS -->
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 2: 7-ROD SOROBAN ABACUS ==================== -->
+    <section id="soroban-section" class="py-16 bg-navyDeep text-white border-y border-amber-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+                <div>
+                    <div id="abacus-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold mb-2">
+                        <span>🧮</span> معداد السوروبان الياباني (7 أعمدة)
+                    </div>
+                    <h2 id="abacus-heading" class="text-2xl sm:text-4xl font-black text-white">
+                        العداد الحر التفاعلي (سحب أو نقر)
+                    </h2>
+                    <p id="abacus-hint" class="text-slate-300 text-sm sm:text-base mt-1">
+                        اسحب الخرزة بإصبعك أو بالماوس نحو العارضة الوسطى أو اضغط عليها مباشرة. الخرزة العلوية = <strong class="text-amber-300">5</strong> وكل خرزة سفلية = <strong class="text-emerald-300">1</strong>.
+                    </p>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-sound" onclick="toggleSound()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors">
+                        <span id="sound-ico">🔊</span>
+                        <span id="sound-txt">الصوت: مفعل</span>
+                    </button>
+
+                    <button id="btn-hide-val" onclick="toggleHideValue()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors">
+                        <span id="hide-ico">👁️</span>
+                        <span id="hide-txt">إخفاء القيمة</span>
+                    </button>
+
+                    <button id="btn-rand" onclick="generateRandom7RodNumber()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navyDeep text-xs sm:text-sm font-black flex items-center gap-1.5 transition-all active:scale-95">
+                        <span id="rand-txt">🎲 رقم عشوائي</span>
+                    </button>
+
+                    <button id="btn-reset" onclick="reset7RodAbacus()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all active:scale-95">
+                        <span id="reset-txt">🔄 تصفير</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Digital Readout -->
+            <div class="bg-navyCard/90 border border-amber-400/25 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span id="readout-lbl" class="text-xs sm:text-sm font-extrabold text-amber-200">قراءة العداد الحالية:</span>
+                <div id="abacus-value-display" dir="ltr" class="font-mono text-3xl sm:text-4xl font-extrabold text-amber-300 tracking-wider">
+                    0
+                </div>
+            </div>
+
+            <!-- 7-Column Soroban Frame (Strictly dir="ltr" so 1M is left and 1 is right) -->
+            <div class="w-full overflow-x-auto pb-3">
+                <div dir="ltr" class="min-w-[530px] max-w-3xl mx-auto soroban-frame rounded-3xl p-3 sm:p-4">
+                    <div class="soroban-well rounded-2xl overflow-hidden border border-amber-950/30">
+                        <!-- Place Value Labels (1M down to 1) -->
+                        <div id="soroban-7-labels" class="bg-amber-950/10 border-b border-amber-950/20 py-1.5 text-center" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));"></div>
+
+                        <!-- Heaven Deck (1 Bead per Rod = 5) -->
+                        <div id="soroban-7-heaven" class="h-28 relative" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));"></div>
+
+                        <!-- Crossbar with Unit Dots (1, 1K, 1M) -->
+                        <div id="soroban-7-beam" class="h-5 soroban-beam relative items-center" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));"></div>
+
+                        <!-- Earth Deck (4 Beads per Rod = 1 each) -->
+                        <div id="soroban-7-earth" class="h-48 relative" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));"></div>
+
+                        <!-- Column Digits -->
+                        <div id="soroban-7-digits" class="bg-navyDeep text-amber-300 font-mono text-sm font-extrabold py-1.5 text-center border-t border-amber-950/40" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 3: MENTAL MATH, REWARDS & FLASH ANZAN ARENA ==================== -->
+    <section id="arena-section" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span id="arena-pill" class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+                كل إجابة صحيحة = +1 نقطة 🎁
+            </span>
+            <h2 id="arena-heading" class="text-3xl sm:text-4xl font-black text-navyDeep mt-3">
+                ساحة ألعاب الوميض (Flash Anzan) والستيكرات
+            </h2>
+            <p id="arena-sub" class="text-slate-600 text-base mt-2">
+                أجب عن المسائل لتحصل على <strong>نقطة واحدة</strong> لكل إجابة صحيحة، وافتح الستيكرات والكأس الذهبي والهدية الخفية!
+            </p>
+        </div>
+
+        <!-- ==================== REWARDS & STICKERS PATH BOARD ==================== -->
+        <div id="rewards-board" class="mb-8 bg-gradient-to-br from-navyDeep via-navyCard to-navyDeep text-white rounded-3xl border-2 border-amber-400/35 p-6 sm:p-7 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold mb-1.5">
+                        <span>🏆</span> <span id="rew-pill-txt">نظام المكافآت والستيكرات</span>
+                    </div>
+                    <h3 id="rew-heading" class="text-xl sm:text-2xl font-black text-white">
+                        لوحة جوائز البطل (1 نقطة لكل إجابة صحيحة)
+                    </h3>
+                </div>
+
+                <div class="flex items-center gap-3 bg-black/35 border border-amber-400/30 px-4 py-3 rounded-2xl">
+                    <div>
+                        <div id="rew-total-lbl" class="text-[11px] font-bold text-slate-300">رصيد نقاطك الكلي</div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="rew-total-points" dir="ltr" class="font-mono text-2xl sm:text-3xl font-black text-amber-300">0</span>
+                            <span id="rew-next-goal" class="text-xs font-bold text-emerald-300">/ 10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overall Progress Bar toward 500 Points -->
+            <div class="mt-4 mb-6">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-300 mb-1.5">
+                    <span id="rew-progress-label">التقدم نحو الهدية الخفية الكبرى (500 نقطة)</span>
+                    <span id="rew-progress-pct" dir="ltr" class="font-mono text-amber-300">0%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden p-0.5 border border-white/10">
+                    <div id="rew-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-400 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <!-- 4 Milestone Cards: 10, 50, 100 (Stronger Sticker + Trophy), 500 (Hidden Gift) -->
+            <div id="rewards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8">
+            <!-- Top Controls: Level + Game Mode + Score Summary -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-6 border-b border-slate-100 items-center">
+                <!-- 5 Progressive Skill Levels -->
+                <div class="lg:col-span-5">
+                    <label id="level-select-lbl" for="curriculum-level" class="block text-xs font-extrabold text-slate-500 mb-1.5">
+                        اختر المستوى التدريبي:
+                    </label>
+                    <select id="curriculum-level" onchange="onLevelChange()"
+                            class="w-full px-4 py-3 rounded-2xl bg-amber-50/80 border border-amber-300 text-navyDeep font-extrabold text-sm outline-none focus:border-amber-500">
+                        <option value="level0">المستوى 0 — الأربع خرزات السفلية فقط (0 إلى 4)</option>
+                        <option value="level1">المستوى 1 — العمود الأول كامل مباشر (0 إلى 9)</option>
+                        <option value="level2">المستوى 2 — العمود الثاني / العشرات (10 إلى 90)</option>
+                        <option value="level3">المستوى 3 — الأصدقاء الخمسة (±5 Small Friends)</option>
+                        <option value="level4">المستوى 4 — الأصدقاء العشرة (±10 Big Friends)</option>
+                    </select>
+                </div>
+
+                <!-- Mode Switcher -->
+                <div class="lg:col-span-4 flex flex-wrap sm:flex-nowrap gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                    <button id="tab-flash" onclick="setGameMode('flash')"
+                            class="flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-navyDeep text-white shadow transition-all">
+                        ⚡ الوميض (Flash)
+                    </button>
+                    <button id="tab-represent" onclick="setGameMode('represent')"
+                            class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-navyDeep transition-all">
+                        🧮 تمثيل على العداد
+                    </button>
+                </div>
+
+                <!-- Score (1 pt per answer) / Streak / Next Reward -->
+                <div class="lg:col-span-3 flex items-center justify-around bg-slate-50 rounded-2xl p-3 border border-slate-200/80">
+                    <div class="text-center">
+                        <div id="lbl-score" class="text-[11px] font-bold text-slate-400">نقاطك</div>
+                        <div id="val-score" dir="ltr" class="font-mono text-xl font-extrabold text-amber-600">0</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="lbl-streak" class="text-[11px] font-bold text-slate-400">السلسلة</div>
+                        <div id="val-streak" dir="ltr" class="font-mono text-xl font-extrabold text-emerald-700">0🔥</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="lbl-solved" class="text-[11px] font-bold text-slate-400">الجائزة القادمة</div>
+                        <div id="val-solved" dir="ltr" class="font-mono text-lg font-extrabold text-navyDeep">0/10</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Level Rule Banner -->
+            <div class="mt-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 font-semibold flex items-start gap-2.5">
+                <span class="text-lg shrink-0">💡</span>
+                <span id="level-rule-text">المستوى 0: يركّز على العمود الأول بالخرزات السفلية الأربع فقط (0 إلى 4) دون استخدام خرزة الـ 5 أو قواعد الأصدقاء.</span>
+            </div>
+
+            <!-- ==================== GAME MODE A: FLASH ANZAN ==================== -->
+            <div id="game-mode-flash" class="mt-6 bg-gradient-to-br from-navyDeep via-navyCard to-navyDeep text-white rounded-3xl p-6 sm:p-8 text-center">
+                <!-- Flash Settings Bar -->
+                <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-5 text-start bg-black/25 border border-white/10 rounded-2xl p-4">
+                    <!-- 1. Speed in Seconds (0.4s - 3.0s) -->
+                    <div>
+                        <label id="lbl-flash-speed" for="flash-speed-sec" class="block text-xs font-extrabold text-amber-300 mb-1.5">
+                            سرعة الوميض (0.4s - 3.0s)
+                        </label>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="stepFlashSpeed(-0.2)" aria-label="Faster"
+                                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-black text-amber-300 flex items-center justify-center shrink-0">
+                                −
+                            </button>
+                            <input type="number" id="flash-speed-sec" value="1.2" min="0.4" max="3.0" step="0.1"
+                                   onchange="sanitizeFlashSpeed()"
+                                   class="w-full px-2 py-2 rounded-xl bg-white/10 border border-white/20 focus:border-amber-400 text-white font-mono text-sm font-bold text-center outline-none">
+                            <button type="button" onclick="stepFlashSpeed(0.2)" aria-label="Slower"
+                                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-black text-amber-300 flex items-center justify-center shrink-0">
+                                +
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-1 mt-1.5">
+                            <button type="button" id="preset-fast" onclick="setFlashSpeedPreset(0.6)" class="flex-1 py-1 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-navyDeep text-[10px] font-bold transition-colors">سريع 0.6s</button>
+                            <button type="button" id="preset-med" onclick="setFlashSpeedPreset(1.2)" class="flex-1 py-1 rounded-lg bg-amber-400 text-navyDeep text-[10px] font-extrabold transition-colors">متوسط 1.2s</button>
+                            <button type="button" id="preset-slow" onclick="setFlashSpeedPreset(2.0)" class="flex-1 py-1 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-navyDeep text-[10px] font-bold transition-colors">بطيء 2.0s</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Number of Operations (3 to 15) -->
+                    <div>
+                        <label id="lbl-flash-ops" for="flash-ops-count" class="block text-xs font-extrabold text-amber-300 mb-1.5">
+                            عدد العمليات (3 - 15)
+                        </label>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="stepFlashOps(-1)" aria-label="Decrease operations"
+                                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-black text-amber-300 flex items-center justify-center shrink-0">
+                                −
+                            </button>
+                            <input type="number" id="flash-ops-count" value="5" min="3" max="15" step="1"
+                                   onchange="sanitizeFlashOps()"
+                                   class="w-full px-2 py-2 rounded-xl bg-white/10 border border-white/20 focus:border-amber-400 text-white font-mono text-sm font-bold text-center outline-none">
+                            <button type="button" onclick="stepFlashOps(1)" aria-label="Increase operations"
+                                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-black text-amber-300 flex items-center justify-center shrink-0">
+                                +
+                            </button>
+                        </div>
+                        <p id="ops-helper-txt" class="text-[10px] text-slate-300 mt-1.5">عدد الأرقام المتتابعة في الجولة</p>
+                    </div>
+
+                    <!-- 3. Optional Subtraction Toggle -->
+                    <div class="flex flex-col justify-between">
+                        <span id="lbl-flash-sub" class="block text-xs font-extrabold text-amber-300 mb-1.5">
+                            عمليات الطرح (−)
+                        </span>
+                        <label class="inline-flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 cursor-pointer select-none">
+                            <span id="flash-sub-status" class="text-xs font-bold text-white">مفعلة (جمع وطرح)</span>
+                            <input type="checkbox" id="flash-include-sub" checked onchange="syncSubToggleLabel()" class="w-4 h-4 accent-amber-400 rounded cursor-pointer">
+                        </label>
+                        <p id="sub-helper-txt" class="text-[10px] text-slate-300 mt-1.5">بدون أي نتائج سالبة</p>
+                    </div>
+                </div>
+
+                <!-- Step Progress Bar -->
+                <div class="max-w-md mx-auto mb-3">
+                    <div class="flex items-center justify-between text-xs font-mono text-amber-200/80 mb-1">
+                        <span id="flash-step-txt">جاهز للبدء</span>
+                        <span id="flash-step-counter" dir="ltr">0 / 5</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                        <div id="flash-progress-bar" class="h-full w-0 bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-150"></div>
+                    </div>
+                </div>
+
+                <!-- Flash Number Screen -->
+                <div class="max-w-md mx-auto h-36 rounded-2xl bg-black/45 border-2 border-amber-400/35 flex flex-col items-center justify-center my-3">
+                    <div id="flash-display-num" dir="ltr" class="font-mono text-5xl sm:text-6xl font-black text-amber-300 select-none">
+                        ?
+                    </div>
+                </div>
+
+                <!-- Answer Input & On-Screen Numeric Keypad -->
+                <div class="max-w-md mx-auto space-y-3 mt-4">
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="flash-answer-input" placeholder="اكتب الناتج..."
+                               onkeydown="if(event.key==='Enter') checkFlashSum()"
+                               class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-amber-400 text-white font-mono text-xl font-bold text-center outline-none">
+                        <button id="btn-check-flash" onclick="checkFlashSum()" class="shrink-0 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navyDeep font-black text-sm transition-all">
+                            تحقّق
+                        </button>
+                    </div>
+
+                    <!-- Compact Touch Keypad -->
+                    <div dir="ltr" class="grid grid-cols-6 gap-1.5 pt-1">
+                        <button type="button" onclick="appendDigitToAnswer('1')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono font-bold text-sm">1</button>
+                        <button type="button" onclick="appendDigitToAnswer('2')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono font-bold text-sm">2</button>
+                        <button type="button" onclick="appendDigitToAnswer('3')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono font-bold text-sm">3</button>
+                        <button type="button" onclick="appendDigitToAnswer('4')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono font-bold text-sm">4</button>
+                        <button type="button" onclick="appendDigitToAnswer('5')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono font-bold text-sm">5</button>
+                        <button type="button" onclick="backspaceAnswer()" class="py-2 rounded-lg bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 font-mono font-bold text-sm">⌫</button>
+                        <button type="button" onclick="appendDigitToAnswer('6')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono font-bold text-sm">6</button>
+                        <button type="button" onclick="appendDigitToAnswer('7')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono font-bold text-sm">7</button>
+                        <button type="button" onclick="appendDigitToAnswer('8')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono font-bold text-sm">8</button>
+                        <button type="button" onclick="appendDigitToAnswer('9')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono font-bold text-sm">9</button>
+                        <button type="button" onclick="appendDigitToAnswer('0')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono font-bold text-sm">0</button>
+                        <button type="button" onclick="clearAnswerInput()" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 font-mono font-bold text-xs">C</button>
+                    </div>
+                </div>
+
+                <p id="flash-status-msg" class="text-sm font-semibold text-slate-200 mt-4 min-h-[24px]">
+                    اضغط "بدء الوميض" لمتابعة الأرقام واحصل على +1 نقطة لكل إجابة صحيحة.
+                </p>
+
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                    <button id="btn-start-flash" onclick="runFlashSequence()" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-navyDeep font-black text-sm sm:text-base shadow-lg transition-all active:scale-95">
+                        ▶️ بدء الوميض
+                    </button>
+                    <button id="btn-stop-flash" onclick="stopFlashSequence(true)" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold text-xs sm:text-sm transition-all">
+                        ⏹️ إيقاف
+                    </button>
+                </div>
+
+                <!-- Round Summary Statistics -->
+                <div class="max-w-2xl mx-auto mt-7 pt-5 border-t border-white/10 grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-black/30 rounded-2xl p-3 border border-white/10">
+                        <div id="sum-lbl-accuracy" class="text-[11px] font-bold text-slate-300">نسبة الدقة</div>
+                        <div id="sum-val-accuracy" dir="ltr" class="font-mono text-lg sm:text-xl font-extrabold text-emerald-300 mt-0.5">0%</div>
+                    </div>
+                    <div class="bg-black/30 rounded-2xl p-3 border border-white/10">
+                        <div id="sum-lbl-total" class="text-[11px] font-bold text-slate-300">المسائل المحلولة</div>
+                        <div id="sum-val-total" dir="ltr" class="font-mono text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5">0 / 0</div>
+                    </div>
+                    <div class="bg-black/30 rounded-2xl p-3 border border-white/10">
+                        <div id="sum-lbl-speed" class="text-[11px] font-bold text-slate-300">متوسط الاستجابة</div>
+                        <div id="sum-val-speed" dir="ltr" class="font-mono text-lg sm:text-xl font-extrabold text-white mt-0.5">0.0s</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== GAME MODE B: ABACUS REPRESENT ==================== -->
+            <div id="game-mode-represent" class="mt-6 bg-gradient-to-br from-emerald-950 via-navyDeep to-navyCard text-white rounded-3xl p-6 sm:p-8 text-center hidden">
+                <p id="rep-prompt-txt" class="text-xs sm:text-sm font-extrabold text-emerald-300 mb-2">
+                    مثّل هذا الرقم على عداد الـ 7 أعمدة بالأعلى (+1 نقطة):
+                </p>
+                <div id="rep-target-num" dir="ltr" class="font-mono text-4xl sm:text-6xl font-black text-amber-300 my-2">
+                    ---
+                </div>
+                <p id="rep-status-msg" class="text-sm font-semibold text-slate-200 min-h-[24px] mt-2">
+                    اضغط "سؤال جديد" ثم حرّك الخرزات على العداد ليطابق الرقم.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+                    <button id="btn-new-rep" onclick="newRepresentChallenge()" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-navyDeep font-black text-sm transition-all active:scale-95">
+                        🎯 سؤال جديد
+                    </button>
+                    <button id="btn-verify-rep" onclick="verifyRepresentChallenge()" class="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-navyDeep font-black text-sm transition-all active:scale-95">
+                        ✅ تحقّق من العداد
+                    </button>
+                    <a id="btn-go-abacus" href="#soroban-section" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition-colors">
+                        ⬆️ إلى العداد
+                    </a>
+                </div>
+            </div>
+
+            <!-- Certificate Bar -->
+            <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p id="cert-hint-txt" class="text-xs sm:text-sm text-slate-600 font-semibold">
+                    🏅 اجمع النقاط وافتح <strong>شهادة بطل الحساب الذهني من Coach Azhar</strong> في أي وقت!
+                </p>
+                <button id="btn-open-cert" onclick="openCertModal()" class="px-5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs sm:text-sm transition-colors">
+                    🎓 فتح شهادة البطل
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4: BOOKING & DIRECT CONTACT ==================== -->
+    <section id="booking-section" class="py-16 bg-navyDeep text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Contact Info -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span id="book-pill" class="px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
+                        تواصل وحجز مع Coach Azhar
+                    </span>
+                    <h2 id="book-heading" class="text-3xl sm:text-4xl font-black leading-tight">
+                        احجز جلسة لطفلك مع <span class="text-amber-300">Coach Azhar</span>
+                    </h2>
+                    <p id="book-desc" class="text-slate-300 text-base leading-relaxed">
+                        تواصل مباشرة مع المدربة Coach Azhar لتحديد المستوى المناسب لطفلك وبدء رحلة الحساب الذهني ومعداد الـ 7 أعمدة.
+                    </p>
+
+                    <div class="space-y-3.5 pt-2">
+                        <a href="tel:01023101605" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/50 transition-colors">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-2xl shrink-0">
+                                📞
+                            </div>
+                            <div>
+                                <div id="call-card-lbl" class="text-xs text-slate-300 font-bold">اتصال هاتفي مباشر</div>
+                                <div dir="ltr" class="text-xl font-extrabold font-mono text-white">01023101605</div>
+                            </div>
+                        </a>
+
+                        <a id="book-wa-link" href="https://wa.me/201023101605?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Coach%20Azhar!%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%B0%D9%87%D9%86%D9%8A." target="_blank"
+                           class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-emerald-400/50 transition-colors">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-2xl shrink-0">
+                                💬
+                            </div>
+                            <div>
+                                <div id="wa-card-lbl" class="text-xs text-slate-300 font-bold">واتساب فوري</div>
+                                <div dir="ltr" class="text-xl font-extrabold font-mono text-emerald-300">+20 102 310 1605</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Session Booking Form -->
+                <div class="lg:col-span-6">
+                    <div class="bg-navyCard border border-amber-400/25 rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl">
+                        <h3 id="form-title" class="text-xl font-extrabold text-white">نموذج حجز سريع</h3>
+                        <p id="form-sub" class="text-xs text-slate-300">سيتم تجهيز رسالة الحجز وإرسالها إلى واتساب Coach Azhar على الرقم 01023101605.</p>
+
+                        <div>
+                            <label id="lbl-child-name" class="block text-xs font-bold text-slate-200 mb-1.5">اسم الطفل *</label>
+                            <input type="text" id="child-name" placeholder="مثال: سلمى محمود"
+                                   class="w-full px-4 py-3 rounded-xl bg-navyDeep/80 border border-white/15 focus:border-amber-400 text-white text-sm outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label id="lbl-child-age" class="block text-xs font-bold text-slate-200 mb-1.5">العمر *</label>
+                                <input type="number" id="child-age" placeholder="مثال: 7" min="4" max="18"
+                                       class="w-full px-4 py-3 rounded-xl bg-navyDeep/80 border border-white/15 focus:border-amber-400 text-white text-sm outline-none">
+                            </div>
+                            <div>
+                                <label id="lbl-child-level" class="block text-xs font-bold text-slate-200 mb-1.5">المستوى المقترح</label>
+                                <select id="child-level" class="w-full px-4 py-3 rounded-xl bg-navyDeep/80 border border-white/15 focus:border-amber-400 text-white text-sm outline-none">
+                                    <option value="Level 0 (4 Lower Beads)">المستوى 0 — الأربع خرزات السفلية</option>
+                                    <option value="Level 1 (Col 1)">المستوى 1 — العمود الأول</option>
+                                    <option value="Level 2 (Col 2 / Tens)">المستوى 2 — العمود الثاني (العشرات)</option>
+                                    <option value="Level 3 (Small Friends ±5)">المستوى 3 — الأصدقاء الخمسة (±5)</option>
+                                    <option value="Level 4 (Big Friends ±10)">المستوى 4 — الأصدقاء العشرة (±10)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <p id="form-err" class="text-xs text-rose-400 hidden">⚠️ من فضلك أدخل اسم الطفل وعمره.</p>
+
+                        <button id="btn-submit-booking" onclick="submitBookingToWhatsApp()"
+                                class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-navyDeep font-black text-sm sm:text-base shadow-lg transition-all active:scale-95">
+                            إرسال طلب الحجز عبر واتساب 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[#070D1F] text-slate-400 py-7 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <span>🧮</span>
+                <span id="foot-brand" class="font-extrabold text-white">أكاديمية Coach Azhar للحساب الذهني</span>
+                <span>© 2026</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:01023101605" dir="ltr" class="text-amber-300 font-mono font-bold">📞 01023101605</a>
+                <a href="https://wa.me/201023101605" target="_blank" class="text-emerald-300 font-bold">💬 WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== REWARD UNLOCK / MYSTERY GIFT MODAL ==================== -->
+    <div id="reward-unlock-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-navyCard via-navyDeep to-navyDeep border-2 border-amber-400 rounded-3xl max-w-md w-full p-7 text-center text-white shadow-2xl space-y-4 pop-celebrate relative">
+            <button onclick="closeRewardModal()" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">
+                ✕
+            </button>
+
+            <div id="reward-modal-art" class="flex items-center justify-center pt-2 float-glow">
+                <!-- Sticker / Trophy / Hidden Gift SVG -->
+            </div>
+
+            <div id="reward-modal-badge" class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+                مبروك! إنجاز جديد
+            </div>
+
+            <h3 id="reward-modal-title" class="text-2xl font-black text-white">
+                ستيكر النجم الصاعد!
+            </h3>
+
+            <p id="reward-modal-desc" class="text-sm text-slate-200 leading-relaxed">
+                لقد جمعت 10 نقاط وفتحت هذا الستيكر المميز!
+            </p>
+
+            <div id="reward-secret-box" class="hidden p-4 rounded-2xl bg-gradient-to-r from-amber-400/20 via-rose-500/20 to-emerald-400/20 border border-amber-300/50 space-y-1.5">
+                <div id="reward-secret-label" class="text-xs font-extrabold text-amber-300">🎁 مفاجأة الـ 500 نقطة من Coach Azhar:</div>
+                <div id="reward-secret-code" class="font-mono text-lg font-black text-white tracking-wider">AZHAR-500-CHAMP</div>
+                <p id="reward-secret-note" class="text-xs text-slate-200">أرسل لقطة شاشة لهذه الهدية إلى Coach Azhar على واتساب للحصول على وسام التميز وجلسة تكريم خاصة!</p>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+                <button id="reward-modal-continue" onclick="closeRewardModal()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-navyDeep font-black text-sm shadow-lg transition-all">
+                    رائع! أكمل اللعب 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CHAMPION CERTIFICATE MODAL ==================== -->
+    <div id="cert-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 relative">
+            <button onclick="closeCertModal()" class="absolute top-5 end-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">
+                ✕
+            </button>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+                <input type="text" id="cert-name-input" placeholder="اكتب اسم البطل هنا..." oninput="syncCertificatePreview()"
+                       class="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-navyDeep outline-none focus:border-amber-500">
+                <button id="btn-print-certificate" onclick="window.print()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-navyDeep hover:bg-navyCard text-white font-bold text-xs sm:text-sm">
+                    🖨️ طباعة الشهادة
+                </button>
+            </div>
+
+            <div id="printable-certificate" class="border-8 border-double border-amber-500 rounded-2xl p-6 sm:p-9 text-center bg-gradient-to-b from-amber-50/70 via-white to-emerald-50/40 space-y-3.5">
+                <div class="text-4xl">🏆</div>
+                <div id="cert-top-title" class="text-xs font-extrabold tracking-widest text-amber-800">
+                    أكاديمية Coach Azhar للحساب الذهني
+                </div>
+                <h3 id="cert-heading" class="text-2xl sm:text-3xl font-black text-navyDeep">
+                    شهادة بطل الحساب الذهني والسوروبان
+                </h3>
+                <p id="cert-pre-name" class="text-xs sm:text-sm text-slate-600">تُمنح هذه الشهادة إلى البطل / البطلة</p>
+                <div id="cert-out-name" class="text-2xl sm:text-4xl font-black text-emerald-800 border-b-2 border-amber-400 inline-block px-8 pb-1">
+                    نجم الحساب الذهني
+                </div>
+                <p id="cert-msg-body" class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                    تقديراً لتفوقه في التدريب على عداد السوروبان (7 أعمدة) وتحديات الوميض الذهني بإشراف Coach Azhar.
+                </p>
+                <div class="pt-4 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700 border-t border-slate-200">
+                    <span><span id="cert-lbl-badge">المستوى:</span> <strong id="cert-out-badge" class="text-amber-700">المستوى 0</strong></span>
+                    <span><span id="cert-lbl-pts">النقاط:</span> <strong id="cert-out-pts" dir="ltr" class="text-emerald-700">0 pts</strong></span>
+                    <span class="text-navyDeep font-extrabold">Coach Azhar • 01023101605</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ================= 1. BILINGUAL DICTIONARY (DEFAULT: ARABIC RTL) =================
+        let lang = 'ar';
+
+        const DICT = {
+            ar: {
+                pageTitle: 'أكاديمية Coach Azhar | الحساب الذهني ومعداد السوروبان',
+                langBtnText: 'EN',
+                navBrand: 'أكاديمية Coach Azhar',
+                navTag: 'حساب ذهني',
+                navSub: 'تنمية الذكاء ومعداد السوروبان التفاعلي',
+                linkBenefits: 'فوائد الحساب الذهني',
+                linkAbacus: 'معداد الـ 7 أعمدة',
+                linkArena: 'الوميض والجوائز',
+                linkContact: 'الحجز والتواصل',
+                heroBadge: '✨ برنامج تفاعلي متكامل مع Coach Azhar',
+                heroTitle: 'اكتشف قوة الحساب الذهني مع <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300">Coach Azhar</span>',
+                heroDesc: 'نعلّم الأطفال الحساب الذهني ومعداد السوروبان (7 أعمدة) بأسلوب مشوّق يجمع بين اللعب والوميض الذهني والستيكرات التحفيزية، خطوة بخطوة من المستوى 0 حتى الأصدقاء الخمسة والعشرة مع Coach Azhar.',
+                heroBtnAbacus: 'جرّب العداد بالسحب أو النقر 🧮',
+                heroBtnGames: 'اجمع النقاط والستيكرات ⚡',
+                trainerCardTitle: 'المدربة Coach Azhar',
+                trainerCardSub: 'منهج متدرج + نظام ستيكرات وجوائز الأبطال',
+                trainerItem1: '<span>🖐️</span><span>معداد <strong>7 أعمدة</strong> يعمل بالسحب المباشر باللمس والماوس أو بالضغط مع صوت الخرزات.</span>',
+                trainerItem2: '<span>🎁</span><span>كل إجابة صحيحة = <strong>1 نقطة</strong>! افتح ستيكر 10، ستيكر 50، كأس 100، والهدية الخفية عند 500 نقطة.</span>',
+                heroCallLbl: '📞 اتصال:',
+                heroWaLbl: '💬 واتساب:',
+                benefitsPill: 'لماذا يتعلم الأطفال الحساب الذهني؟',
+                benefitsHeading: 'فوائد الحساب الذهني مع Coach Azhar',
+                benefitsSub: 'تدريب السوروبان ينمّي مهارات عقلية حقيقية تدعم تفوق الطفل في المدرسة والحياة اليومية.',
+                benefits: [
+                    { icon: '🎯', title: 'التركيز والانتباه', desc: 'تحريك الخرزات ومتابعتها يرفع قدرة الطفل على التركيز المستمر ويقلل التشتت.' },
+                    { icon: '🧠', title: 'الذاكرة البصرية والتخيل', desc: 'تخيل العداد في الذهن ينمّي الذاكرة الصورية والقدرة على التصور الذهني السريع.' },
+                    { icon: '⚡', title: 'السرعة والدقة', desc: 'إجراء العمليات الحسابية بسرعة عالية ودقة ملحوظة مع فهم حقيقي للأرقام.' },
+                    { icon: '🌟', title: 'الثقة بالنفس', desc: 'إتقان الحساب الذهني يمنح الطفل شعوراً بالإنجاز وحباً أكبر للرياضيات والتحديات.' }
+                ],
+                abacusPill: '🧮 معداد السوروبان الياباني (7 أعمدة)',
+                abacusHeading: 'العداد الحر التفاعلي (سحب أو نقر)',
+                abacusHint: 'اسحب الخرزة بإصبعك أو بالماوس نحو العارضة الوسطى أو اضغط عليها مباشرة. الخرزة العلوية = <strong class="text-amber-300">5</strong> وكل خرزة سفلية = <strong class="text-emerald-300">1</strong>.',
+                soundOn: 'الصوت: مفعل',
+                soundOff: 'الصوت: مكتوم',
+                hideVal: 'إخفاء القيمة',
+                showVal: 'إظهار القيمة',
+                randTxt: '🎲 رقم عشوائي',
+                resetTxt: '🔄 تصفير',
+                readoutLbl: 'قراءة العداد الحالية:',
+                hiddenValText: '•••• (قيمة مخفية للتخيل)',
+                arenaPill: 'كل إجابة صحيحة = +1 نقطة 🎁',
+                arenaHeading: 'ساحة ألعاب الوميض (Flash Anzan) والستيكرات',
+                arenaSub: 'أجب عن المسائل لتحصل على <strong>نقطة واحدة</strong> لكل إجابة صحيحة، وافتح الستيكرات والكأس الذهبي والهدية الخفية!',
+                rewPillTxt: 'نظام المكافآت والستيكرات',
+                rewHeading: 'لوحة جوائز البطل (1 نقطة لكل إجابة صحيحة)',
+                rewTotalLbl: 'رصيد نقاطك الكلي',
+                rewProgressLabel: 'التقدم نحو الهدية الخفية الكبرى (500 نقطة)',
+                rewUnlockedTxt: 'مفتوح! اضغط للعرض ✨',
+                rewLockedTxt: 'مغلق',
+                rewAllDoneTxt: 'أتممت جميع الجوائز! 👑',
+                milestones: {
+                    10: {
+                        title: 'ستيكر النجم الصاعد',
+                        sub: 'عند 10 نقاط',
+                        desc: 'أحسنت! جمعت أول 10 نقاط في تحديات الحساب الذهني وحصلت على ستيكر النجم الصاعد!'
+                    },
+                    50: {
+                        title: 'ستيكر بطل السوروبان',
+                        sub: 'عند 50 نقطة',
+                        desc: 'رائع جداً! وصلت إلى 50 نقطة وفتحت ستيكر بطل السوروبان السريع!'
+                    },
+                    100: {
+                        title: 'ستيكر الأسطورة + الكأس الذهبي',
+                        sub: 'عند 100 نقطة',
+                        desc: 'إنجاز مذهل! جمعت 100 نقطة وحصلت على الستيكر الأقوى مع كأس التميز الذهبي من Coach Azhar!'
+                    },
+                    500: {
+                        title: 'الهدية الخفية الكبرى',
+                        sub: 'عند 500 نقطة',
+                        desc: 'مبروك يا عبقري! وصلت إلى 500 نقطة وفتحت صندوق الهدية الخفية الملكية من Coach Azhar!'
+                    }
+                },
+                rewModalBadge: 'مبروك! مكافأة جديدة مفتوحة 🎉',
+                rewSecretLabel: '🎁 مفاجأة الـ 500 نقطة من Coach Azhar:',
+                rewSecretNote: 'أرسل لقطة شاشة لهذه الهدية إلى Coach Azhar على واتساب (01023101605) للحصول على وسام التميز وتكريم خاص!',
+                rewModalContinue: 'رائع! أكمل اللعب 🚀',
+                levelSelectLbl: 'اختر المستوى التدريبي:',
+                levels: {
+                    level0: {
+                        option: 'المستوى 0 — الأربع خرزات السفلية فقط (0 إلى 4)',
+                        badge: 'المستوى 0',
+                        rule: 'المستوى 0: يركّز على العمود الأول بالخرزات السفلية الأربع فقط (0 إلى 4) دون استخدام خرزة الـ 5 أو قواعد الأصدقاء.'
+                    },
+                    level1: {
+                        option: 'المستوى 1 — العمود الأول كامل مباشر (0 إلى 9)',
+                        badge: 'المستوى 1',
+                        rule: 'المستوى 1: يشمل الخرزات السفلية وخرزة الخمسة في العمود الأول (0 إلى 9) في عمليات مباشرة دون الحاجة للأصدقاء.'
+                    },
+                    level2: {
+                        option: 'المستوى 2 — العمود الثاني / العشرات (10 إلى 90)',
+                        badge: 'المستوى 2',
+                        rule: 'المستوى 2: يدرب الطفل على العمود الثاني (العشرات: 10، 20، 30... حتى 90) بعمليات مباشرة على عمود العشرات.'
+                    },
+                    level3: {
+                        option: 'المستوى 3 — الأصدقاء الخمسة (±5 Small Friends)',
+                        badge: 'الأصدقاء الخمسة ±5',
+                        rule: 'المستوى 3 (الأصدقاء الخمسة ±5): يستخدم مكملات الخمسة في العمود الأول مثل (+4 = +5 - 1، +3 = +5 - 2، -3 = -5 + 2).'
+                    },
+                    level4: {
+                        option: 'المستوى 4 — الأصدقاء العشرة (±10 Big Friends)',
+                        badge: 'الأصدقاء العشرة ±10',
+                        rule: 'المستوى 4 (الأصدقاء العشرة ±10): يستخدم مكملات العشرة بين الآحاد والعشرات مثل (+9 = +10 - 1، +8 = +10 - 2، -8 = -10 + 2).'
+                    }
+                },
+                tabFlash: '⚡ الوميض (Flash)',
+                tabRep: '🧮 تمثيل على العداد',
+                lblScore: 'نقاطك',
+                lblStreak: 'السلسلة',
+                lblSolved: 'الجائزة القادمة',
+                lblFlashSpeed: 'سرعة الوميض (0.4s - 3.0s)',
+                presetFast: 'سريع 0.6s',
+                presetMed: 'متوسط 1.2s',
+                presetSlow: 'بطيء 2.0s',
+                lblFlashOps: 'عدد العمليات (3 - 15)',
+                opsHelperTxt: 'عدد الأرقام المتتابعة في الجولة',
+                lblFlashSub: 'عمليات الطرح (−)',
+                subEnabledTxt: 'مفعلة (جمع وطرح)',
+                subDisabledTxt: 'جمع فقط (+)',
+                subHelperTxt: 'بدون أي نتائج سالبة',
+                flashReady: 'جاهز للبدء',
+                flashStopped: 'تم الإيقاف',
+                flashDone: 'انتهى الوميض!',
+                flashPlaceholder: 'اكتب الناتج...',
+                btnCheckFlash: 'تحقّق',
+                flashStatusIdle: 'اضغط "بدء الوميض" لمتابعة الأرقام واحصل على +1 نقطة لكل إجابة صحيحة.',
+                flashStatusWatch: 'تابع الأرقام التي تظهر واحسبها ذهنياً...',
+                flashStatusAnswer: 'اكتب الناتج النهائي ثم اضغط تحقّق!',
+                btnStartFlash: '▶️ بدء الوميض',
+                btnStopFlash: '⏹️ إيقاف',
+                sumLblAccuracy: 'نسبة الدقة',
+                sumLblTotal: 'المسائل المحلولة',
+                sumLblSpeed: 'متوسط الاستجابة',
+                repPrompt: 'مثّل هذا الرقم على عداد الـ 7 أعمدة بالأعلى (+1 نقطة):',
+                repStatusIdle: 'اضغط "سؤال جديد" ثم حرّك الخرزات على العداد ليطابق الرقم.',
+                btnNewRep: '🎯 سؤال جديد',
+                btnVerifyRep: '✅ تحقّق من العداد',
+                btnGoAbacus: '⬆️ إلى العداد',
+                certHint: '🏅 اجمع النقاط وافتح <strong>شهادة بطل الحساب الذهني من Coach Azhar</strong> في أي وقت!',
+                btnOpenCert: '🎓 فتح شهادة البطل',
+                bookPill: 'تواصل وحجز مع Coach Azhar',
+                bookHeading: 'احجز جلسة لطفلك مع <span class="text-amber-300">Coach Azhar</span>',
+                bookDesc: 'تواصل مباشرة مع المدربة Coach Azhar لتحديد المستوى المناسب لطفلك وبدء رحلة الحساب الذهني ومعداد الـ 7 أعمدة.',
+                callCardLbl: 'اتصال هاتفي مباشر',
+                waCardLbl: 'واتساب فوري',
+                formTitle: 'نموذج حجز سريع',
+                formSub: 'سيتم تجهيز رسالة الحجز وإرسالها إلى واتساب Coach Azhar على الرقم 01023101605.',
+                lblChildName: 'اسم الطفل *',
+                phChildName: 'مثال: سلمى محمود',
+                lblChildAge: 'العمر *',
+                phChildAge: 'مثال: 7',
+                lblChildLevel: 'المستوى المقترح',
+                childLvlOpts: [
+                    'المستوى 0 — الأربع خرزات السفلية',
+                    'المستوى 1 — العمود الأول',
+                    'المستوى 2 — العمود الثاني (العشرات)',
+                    'المستوى 3 — الأصدقاء الخمسة (±5)',
+                    'المستوى 4 — الأصدقاء العشرة (±10)'
+                ],
+                formErr: '⚠️ من فضلك أدخل اسم الطفل وعمره.',
+                btnSubmitBooking: 'إرسال طلب الحجز عبر واتساب 🚀',
+                footBrand: 'أكاديمية Coach Azhar للحساب الذهني',
+                certPhName: 'اكتب اسم البطل هنا...',
+                btnPrintCert: '🖨️ طباعة الشهادة',
+                certTopTitle: 'أكاديمية Coach Azhar للحساب الذهني',
+                certHeading: 'شهادة بطل الحساب الذهني والسوروبان',
+                certPreName: 'تُمنح هذه الشهادة إلى البطل / البطلة',
+                certDefaultName: 'نجم الحساب الذهني',
+                certMsgBody: 'تقديراً لتفوقه في التدريب على عداد السوروبان (7 أعمدة) وتحديات الوميض الذهني بإشراف Coach Azhar.',
+                certLblBadge: 'المستوى:',
+                certLblPts: 'النقاط:'
+            },
+            en: {
+                pageTitle: 'Coach Azhar Academy | Mental Math & Soroban Abacus',
+                langBtnText: 'عربي',
+                navBrand: 'Coach Azhar Academy',
+                navTag: 'Mental Math',
+                navSub: 'Cognitive Skills & Interactive Soroban',
+                linkBenefits: 'Benefits',
+                linkAbacus: '7-Rod Abacus',
+                linkArena: 'Flash & Rewards',
+                linkContact: 'Booking',
+                heroBadge: '✨ Interactive Program with Coach Azhar',
+                heroTitle: 'Unlock Mental Math Power with <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300">Coach Azhar</span>',
+                heroDesc: 'Teaching children Mental Math and the 7-rod Soroban abacus through play, Flash Anzan, and collectible stickers—step by step from Level 0 to Small Friends (±5) and Big Friends (±10) with Coach Azhar.',
+                heroBtnAbacus: 'Drag or Tap the 7-Rod Abacus 🧮',
+                heroBtnGames: 'Collect Points & Stickers ⚡',
+                trainerCardTitle: 'Coach Azhar',
+                trainerCardSub: 'Progressive curriculum + Champion Stickers & Rewards',
+                trainerItem1: '<span>🖐️</span><span><strong>7-Rod Abacus</strong> with smooth touch/mouse drag-to-slide and click/tap support + bead click sound.</span>',
+                trainerItem2: '<span>🎁</span><span>Every correct answer = <strong>1 Point</strong>! Unlock stickers at 10 & 50, Trophy at 100, and Hidden Gift at 500 pts.</span>',
+                heroCallLbl: '📞 Call:',
+                heroWaLbl: '💬 WhatsApp:',
+                benefitsPill: 'Why Learn Mental Math?',
+                benefitsHeading: 'Benefits of Mental Math with Coach Azhar',
+                benefitsSub: 'Soroban training develops real cognitive strengths for school and everyday life.',
+                benefits: [
+                    { icon: '🎯', title: 'Focus & Concentration', desc: 'Tracking bead movements builds sustained attention and reduces distraction.' },
+                    { icon: '🧠', title: 'Photographic Memory', desc: 'Visualizing the abacus mentally strengthens visual memory and spatial imagination.' },
+                    { icon: '⚡', title: 'Speed & Accuracy', desc: 'Solves arithmetic quickly and accurately with true number sense.' },
+                    { icon: '🌟', title: 'Self-Confidence', desc: 'Mastering mental calculation builds pride and confidence in math challenges.' }
+                ],
+                abacusPill: '🧮 Japanese Soroban Abacus (7 Rods)',
+                abacusHeading: 'Free Interactive Abacus (Drag or Tap)',
+                abacusHint: 'Drag any bead with finger or mouse toward the center bar, or tap/click it directly. Upper bead = <strong class="text-amber-300">5</strong>, each lower bead = <strong class="text-emerald-300">1</strong>.',
+                soundOn: 'Sound: ON',
+                soundOff: 'Sound: Muted',
+                hideVal: 'Hide Value',
+                showVal: 'Show Value',
+                randTxt: '🎲 Random Number',
+                resetTxt: '🔄 Reset',
+                readoutLbl: 'Current Abacus Value:',
+                hiddenValText: '•••• (Hidden for Anzan)',
+                arenaPill: '1 Correct Answer = +1 Point 🎁',
+                arenaHeading: 'Flash Anzan & Sticker Rewards Arena',
+                arenaSub: 'Earn <strong>1 point</strong> for every correct answer and unlock stickers, the Golden Trophy, and the Hidden Mystery Gift!',
+                rewPillTxt: 'Rewards & Sticker System',
+                rewHeading: 'Champion Rewards Board (1 Point per Correct Answer)',
+                rewTotalLbl: 'Total Points Earned',
+                rewProgressLabel: 'Progress toward Grand Hidden Gift (500 pts)',
+                rewUnlockedTxt: 'Unlocked! Tap to view ✨',
+                rewLockedTxt: 'Locked',
+                rewAllDoneTxt: 'All Rewards Unlocked! 👑',
+                milestones: {
+                    10: {
+                        title: 'Rising Star Sticker',
+                        sub: 'At 10 Points',
+                        desc: 'Awesome! You collected your first 10 points and unlocked the Rising Star Sticker!'
+                    },
+                    50: {
+                        title: 'Soroban Champ Sticker',
+                        sub: 'At 50 Points',
+                        desc: 'Fantastic! You reached 50 points and unlocked the Soroban Speed Champ Sticker!'
+                    },
+                    100: {
+                        title: 'Legend Sticker + Golden Trophy',
+                        sub: 'At 100 Points',
+                        desc: 'Incredible! You reached 100 points and unlocked the Power Legend Sticker & Golden Trophy from Coach Azhar!'
+                    },
+                    500: {
+                        title: 'Grand Hidden Mystery Gift',
+                        sub: 'At 500 Points',
+                        desc: 'Congratulations Genius! You reached 500 points and unlocked the Royal Hidden Gift Box from Coach Azhar!'
+                    }
+                },
+                rewModalBadge: 'Congratulations! New Reward Unlocked 🎉',
+                rewSecretLabel: '🎁 500-Point Surprise from Coach Azhar:',
+                rewSecretNote: 'Send a screenshot of this gift to Coach Azhar on WhatsApp (01023101605) for a special recognition badge!',
+                rewModalContinue: 'Awesome! Keep Playing 🚀',
+                levelSelectLbl: 'Select Training Level:',
+                levels: {
+                    level0: {
+                        option: 'Level 0 — Lower Beads Only on Col 1 (0 to 4)',
+                        badge: 'Level 0',
+                        rule: 'Level 0: Uses only the 4 lower earth beads on column 1 (values 0–4) with direct addition/subtraction and no 5-bead.'
+                    },
+                    level1: {
+                        option: 'Level 1 — Full Column 1 Direct (0 to 9)',
+                        badge: 'Level 1',
+                        rule: 'Level 1: Combines heaven bead (5) and earth beads directly on column 1 (values 0–9) without friends rules.'
+                    },
+                    level2: {
+                        option: 'Level 2 — Column 2 / Tens (10 to 90)',
+                        badge: 'Level 2',
+                        rule: 'Level 2: Practices multiples of 10 (10 to 90) using direct operations on the tens column.'
+                    },
+                    level3: {
+                        option: 'Level 3 — Small Friends (±5 Complements)',
+                        badge: 'Small Friends ±5',
+                        rule: 'Level 3 (Small Friends ±5): Uses +5/-5 complements on column 1 (e.g., +4 = +5 - 1, +3 = +5 - 2, -3 = -5 + 2).'
+                    },
+                    level4: {
+                        option: 'Level 4 — Big Friends (±10 Complements)',
+                        badge: 'Big Friends ±10',
+                        rule: 'Level 4 (Big Friends ±10): Uses +10/-10 complements across units and tens rods (e.g., +9 = +10 - 1, -8 = -10 + 2).'
+                    }
+                },
+                tabFlash: '⚡ Flash Anzan',
+                tabRep: '🧮 Abacus Represent',
+                lblScore: 'Points',
+                lblStreak: 'Streak',
+                lblSolved: 'Next Reward',
+                lblFlashSpeed: 'Flash Speed (0.4s - 3.0s)',
+                presetFast: 'Fast 0.6s',
+                presetMed: 'Medium 1.2s',
+                presetSlow: 'Slow 2.0s',
+                lblFlashOps: 'Operations (3 - 15)',
+                opsHelperTxt: 'Number of sequential steps per round',
+                lblFlashSub: 'Subtraction (−)',
+                subEnabledTxt: 'Enabled (+ and −)',
+                subDisabledTxt: 'Addition Only (+)',
+                subHelperTxt: 'Never produces negative totals',
+                flashReady: 'Ready',
+                flashStopped: 'Stopped',
+                flashDone: 'Sequence Complete!',
+                flashPlaceholder: 'Enter answer...',
+                btnCheckFlash: 'Check',
+                flashStatusIdle: 'Press "Start Flash" and earn +1 point for each correct answer.',
+                flashStatusWatch: 'Watch the flashing numbers and calculate mentally...',
+                flashStatusAnswer: 'Enter the final result and click Check!',
+                btnStartFlash: '▶️ Start Flash',
+                btnStopFlash: '⏹️ Stop',
+                sumLblAccuracy: 'Accuracy',
+                sumLblTotal: 'Solved / Total',
+                sumLblSpeed: 'Avg Response',
+                repPrompt: 'Represent this number on the 7-rod abacus above (+1 point):',
+                repStatusIdle: 'Click "New Question" and slide/tap beads on the abacus to match.',
+                btnNewRep: '🎯 New Question',
+                btnVerifyRep: '✅ Check Abacus',
+                btnGoAbacus: '⬆️ To Abacus',
+                certHint: '🏅 Collect points and open your <strong>Coach Azhar Mental Math Champion Certificate</strong> anytime!',
+                btnOpenCert: '🎓 Champion Certificate',
+                bookPill: 'Contact & Booking with Coach Azhar',
+                bookHeading: 'Book a Session with <span class="text-amber-300">Coach Azhar</span>',
+                bookDesc: 'Reach out directly to Coach Azhar to place your child at the right level and start Mental Math & 7-rod Soroban training.',
+                callCardLbl: 'Direct Phone Call',
+                waCardLbl: 'Instant WhatsApp',
+                formTitle: 'Quick Booking Form',
+                formSub: 'Creates a pre-filled WhatsApp message to Coach Azhar on 01023101605.',
+                lblChildName: 'Child\'s Name *',
+                phChildName: 'e.g., Salma Mahmoud',
+                lblChildAge: 'Age *',
+                phChildAge: 'e.g., 7',
+                lblChildLevel: 'Suggested Level',
+                childLvlOpts: [
+                    'Level 0 — Lower Beads Only',
+                    'Level 1 — Full Column 1',
+                    'Level 2 — Column 2 / Tens',
+                    'Level 3 — Small Friends (±5)',
+                    'Level 4 — Big Friends (±10)'
+                ],
+                formErr: '⚠️ Please enter the child\'s name and age.',
+                btnSubmitBooking: 'Send Booking via WhatsApp 🚀',
+                footBrand: 'Coach Azhar Mental Math Academy',
+                certPhName: 'Enter champion name...',
+                btnPrintCert: '🖨️ Print Certificate',
+                certTopTitle: 'Coach Azhar Mental Math Academy',
+                certHeading: 'Mental Math & Soroban Champion Certificate',
+                certPreName: 'Awarded with pride to',
+                certDefaultName: 'Soroban Rising Star',
+                certMsgBody: 'For dedicated practice on the 7-rod Soroban abacus and Flash Anzan challenges with Coach Azhar.',
+                certLblBadge: 'Level:',
+                certLblPts: 'Points:'
+            }
+        };
+
+        function renderBenefits() {
+            const container = document.getElementById('benefits-cards');
+            container.innerHTML = DICT[lang].benefits.map(item => `
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mb-4">
+                        ${item.icon}
+                    </div>
+                    <h3 class="text-lg font-extrabold text-navyDeep mb-2">${item.title}</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function applyLanguage(newLang) {
+            stopFlashSequence(false);
+            lang = newLang;
+            const d = DICT[lang];
+            const isAr = lang === 'ar';
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+            document.body.setAttribute('data-lang', lang);
+            document.getElementById('page-title').textContent = d.pageTitle;
+
+            document.getElementById('lang-btn-text').textContent = d.langBtnText;
+            document.getElementById('nav-brand').textContent = d.navBrand;
+            document.getElementById('nav-tag').textContent = d.navTag;
+            document.getElementById('nav-sub').textContent = d.navSub;
+            document.getElementById('link-benefits').textContent = d.linkBenefits;
+            document.getElementById('link-abacus').textContent = d.linkAbacus;
+            document.getElementById('link-arena').textContent = d.linkArena;
+            document.getElementById('link-contact').textContent = d.linkContact;
+
+            const waGreeting = isAr
+                ? 'مرحباً Coach Azhar! أرغب في الاستفسار عن دورات الحساب الذهني.'
+                : 'Hello Coach Azhar! I would like to ask about Mental Math classes.';
+            const waHref = `https://wa.me/201023101605?text=${encodeURIComponent(waGreeting)}`;
+            document.getElementById('nav-wa-btn').href = waHref;
+            document.getElementById('hero-wa-link').href = waHref;
+            document.getElementById('book-wa-link').href = waHref;
+
+            document.getElementById('hero-badge').innerHTML = d.heroBadge;
+            document.getElementById('hero-title').innerHTML = d.heroTitle;
+            document.getElementById('hero-desc').textContent = d.heroDesc;
+            document.getElementById('hero-btn-abacus').textContent = d.heroBtnAbacus;
+            document.getElementById('hero-btn-games').textContent = d.heroBtnGames;
+            document.getElementById('trainer-card-title').textContent = d.trainerCardTitle;
+            document.getElementById('trainer-card-sub').textContent = d.trainerCardSub;
+            document.getElementById('trainer-item-1').innerHTML = d.trainerItem1;
+            document.getElementById('trainer-item-2').innerHTML = d.trainerItem2;
+            document.getElementById('hero-call-lbl').textContent = d.heroCallLbl;
+            document.getElementById('hero-wa-lbl').textContent = d.heroWaLbl;
+
+            document.getElementById('benefits-pill').textContent = d.benefitsPill;
+            document.getElementById('benefits-heading').textContent = d.benefitsHeading;
+            document.getElementById('benefits-sub').textContent = d.benefitsSub;
+            renderBenefits();
+
+            document.getElementById('abacus-pill').innerHTML = d.abacusPill;
+            document.getElementById('abacus-heading').textContent = d.abacusHeading;
+            document.getElementById('abacus-hint').innerHTML = d.abacusHint;
+            document.getElementById('sound-txt').textContent = soundOn ? d.soundOn : d.soundOff;
+            document.getElementById('hide-txt').textContent = hideValue ? d.showVal : d.hideVal;
+            document.getElementById('rand-txt').textContent = d.randTxt;
+            document.getElementById('reset-txt').textContent = d.resetTxt;
+            document.getElementById('readout-lbl').textContent = d.readoutLbl;
+
+            document.getElementById('arena-pill').textContent = d.arenaPill;
+            document.getElementById('arena-heading').textContent = d.arenaHeading;
+            document.getElementById('arena-sub').innerHTML = d.arenaSub;
+
+            document.getElementById('rew-pill-txt').textContent = d.rewPillTxt;
+            document.getElementById('rew-heading').textContent = d.rewHeading;
+            document.getElementById('rew-total-lbl').textContent = d.rewTotalLbl;
+            document.getElementById('rew-progress-label').textContent = d.rewProgressLabel;
+            document.getElementById('reward-modal-badge').textContent = d.rewModalBadge;
+            document.getElementById('reward-secret-label').textContent = d.rewSecretLabel;
+            document.getElementById('reward-secret-note').textContent = d.rewSecretNote;
+            document.getElementById('reward-modal-continue').textContent = d.rewModalContinue;
+
+            document.getElementById('level-select-lbl').textContent = d.levelSelectLbl;
+
+            const lvlSelect = document.getElementById('curriculum-level');
+            const lvlKeys = ['level0', 'level1', 'level2', 'level3', 'level4'];
+            lvlKeys.forEach((k, idx) => {
+                if (lvlSelect.options[idx]) lvlSelect.options[idx].textContent = d.levels[k].option;
+            });
+
+            document.getElementById('tab-flash').textContent = d.tabFlash;
+            document.getElementById('tab-represent').textContent = d.tabRep;
+            document.getElementById('lbl-score').textContent = d.lblScore;
+            document.getElementById('lbl-streak').textContent = d.lblStreak;
+            document.getElementById('lbl-solved').textContent = d.lblSolved;
+
+            document.getElementById('lbl-flash-speed').textContent = d.lblFlashSpeed;
+            document.getElementById('preset-fast').textContent = d.presetFast;
+            document.getElementById('preset-med').textContent = d.presetMed;
+            document.getElementById('preset-slow').textContent = d.presetSlow;
+            document.getElementById('lbl-flash-ops').textContent = d.lblFlashOps;
+            document.getElementById('ops-helper-txt').textContent = d.opsHelperTxt;
+            document.getElementById('lbl-flash-sub').textContent = d.lblFlashSub;
+            document.getElementById('sub-helper-txt').textContent = d.subHelperTxt;
+            syncSubToggleLabel();
+
+            document.getElementById('flash-step-txt').textContent = d.flashReady;
+            document.getElementById('flash-step-counter').textContent = `0 / ${getFlashOperationsCount()}`;
+            document.getElementById('flash-answer-input').placeholder = d.flashPlaceholder;
+            document.getElementById('btn-check-flash').textContent = d.btnCheckFlash;
+            document.getElementById('flash-status-msg').textContent = d.flashStatusIdle;
+            document.getElementById('btn-start-flash').textContent = d.btnStartFlash;
+            document.getElementById('btn-stop-flash').textContent = d.btnStopFlash;
+
+            document.getElementById('sum-lbl-accuracy').textContent = d.sumLblAccuracy;
+            document.getElementById('sum-lbl-total').textContent = d.sumLblTotal;
+            document.getElementById('sum-lbl-speed').textContent = d.sumLblSpeed;
+
+            document.getElementById('rep-prompt-txt').textContent = d.repPrompt;
+            if (repTarget === null) {
+                document.getElementById('rep-status-msg').textContent = d.repStatusIdle;
+            }
+            document.getElementById('btn-new-rep').textContent = d.btnNewRep;
+            document.getElementById('btn-verify-rep').textContent = d.btnVerifyRep;
+            document.getElementById('btn-go-abacus').textContent = d.btnGoAbacus;
+
+            document.getElementById('cert-hint-txt').innerHTML = d.certHint;
+            document.getElementById('btn-open-cert').textContent = d.btnOpenCert;
+
+            document.getElementById('book-pill').textContent = d.bookPill;
+            document.getElementById('book-heading').innerHTML = d.bookHeading;
+            document.getElementById('book-desc').textContent = d.bookDesc;
+            document.getElementById('call-card-lbl').textContent = d.callCardLbl;
+            document.getElementById('wa-card-lbl').textContent = d.waCardLbl;
+            document.getElementById('form-title').textContent = d.formTitle;
+            document.getElementById('form-sub').textContent = d.formSub;
+            document.getElementById('lbl-child-name').textContent = d.lblChildName;
+            document.getElementById('child-name').placeholder = d.phChildName;
+            document.getElementById('lbl-child-age').textContent = d.lblChildAge;
+            document.getElementById('child-age').placeholder = d.phChildAge;
+            document.getElementById('lbl-child-level').textContent = d.lblChildLevel;
+
+            const childLvlSel = document.getElementById('child-level');
+            d.childLvlOpts.forEach((txt, i) => {
+                if (childLvlSel.options[i]) childLvlSel.options[i].textContent = txt;
+            });
+
+            document.getElementById('form-err').textContent = d.formErr;
+            document.getElementById('btn-submit-booking').textContent = d.btnSubmitBooking;
+
+            document.getElementById('foot-brand').textContent = d.footBrand;
+
+            document.getElementById('cert-name-input').placeholder = d.certPhName;
+            document.getElementById('btn-print-certificate').textContent = d.btnPrintCert;
+            document.getElementById('cert-top-title').textContent = d.certTopTitle;
+            document.getElementById('cert-heading').textContent = d.certHeading;
+            document.getElementById('cert-pre-name').textContent = d.certPreName;
+            document.getElementById('cert-msg-body').textContent = d.certMsgBody;
+            document.getElementById('cert-lbl-badge').textContent = d.certLblBadge;
+            document.getElementById('cert-lbl-pts').textContent = d.certLblPts;
+
+            updateLevelRuleBanner();
+            renderRewardsBoard();
+            syncCertificatePreview();
+            refreshAbacusDisplay();
+        }
+
+        function toggleLanguage() {
+            applyLanguage(lang === 'ar' ? 'en' : 'ar');
+        }
+
+        // ================= 2. WEB AUDIO WOODEN BEAD CLICK & CELEBRATION CHIME =================
+        let audioCtx = null;
+        let soundOn = true;
+
+        function playClickSound(pitch = 480) {
+            if (!soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(145, audioCtx.currentTime + 0.048);
+                gain.gain.setValueAtTime(0.24, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.048);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.052);
+            } catch (_) {}
+        }
+
+        function playRewardFanfare() {
+            if (!soundOn) return;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                setTimeout(() => playClickSound(freq), idx * 90);
+            });
+        }
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            const d = DICT[lang];
+            document.getElementById('sound-ico').textContent = soundOn ? '🔊' : '🔇';
+            document.getElementById('sound-txt').textContent = soundOn ? d.soundOn : d.soundOff;
+        }
+
+        // ================= 3. 7-ROD SOROBAN ABACUS (CLICK/TAP + SMOOTH DRAG) =================
+        const ROD_COUNT = 7;
+        const PLACE_LABELS_7 = ['1M', '100K', '10K', '1K', '100', '10', '1'];
+        const UNIT_DOTS_7 = new Set([6, 3, 0]);
+
+        let abacus7 = Array.from({ length: ROD_COUNT }, () => ({ heaven: 0, earth: 0 }));
+        let hideValue = false;
+        let dragState = null;
+
+        function build7RodAbacus() {
+            const labelsEl = document.getElementById('soroban-7-labels');
+            const heavenEl = document.getElementById('soroban-7-heaven');
+            const beamEl = document.getElementById('soroban-7-beam');
+            const earthEl = document.getElementById('soroban-7-earth');
+            const digitsEl = document.getElementById('soroban-7-digits');
+
+            labelsEl.innerHTML = '';
+            heavenEl.innerHTML = '';
+            beamEl.innerHTML = '';
+            earthEl.innerHTML = '';
+            digitsEl.innerHTML = '';
+
+            for (let r = 0; r < ROD_COUNT; r++) {
+                const lDiv = document.createElement('div');
+                lDiv.className = 'text-[11px] font-mono font-extrabold text-amber-950/85';
+                lDiv.textContent = PLACE_LABELS_7[r];
+                labelsEl.appendChild(lDiv);
+
+                const hCol = document.createElement('div');
+                hCol.className = 'relative flex flex-col items-center justify-start pt-3';
+                hCol.innerHTML = `
+                    <div class="w-1.5 h-full soroban-rod absolute top-0 bottom-0 z-0"></div>
+                    <div id="h7-${r}" class="soroban-bead bead-heaven z-10" title="5"></div>
+                `;
+                heavenEl.appendChild(hCol);
+
+                const bCell = document.createElement('div');
+                bCell.className = 'flex items-center justify-center';
+                if (UNIT_DOTS_7.has(r)) {
+                    bCell.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-100 border border-amber-950 shadow-sm"></span>`;
+                }
+                beamEl.appendChild(bCell);
+
+                const eCol = document.createElement('div');
+                eCol.className = 'relative flex flex-col items-center justify-end pb-3 gap-1.5';
+                let eHtml = `<div class="w-1.5 h-full soroban-rod absolute top-0 bottom-0 z-0"></div>`;
+                for (let b = 0; b < 4; b++) {
+                    eHtml += `<div id="e7-${r}-${b}" class="soroban-bead bead-earth z-10" title="1"></div>`;
+                }
+                eCol.innerHTML = eHtml;
+                earthEl.appendChild(eCol);
+
+                const dCell = document.createElement('div');
+                dCell.id = `d7-${r}`;
+                dCell.textContent = '0';
+                digitsEl.appendChild(dCell);
+            }
+
+            attachBeadPointerHandlers();
+            refreshAbacusDisplay();
+        }
+
+        function attachBeadPointerHandlers() {
+            for (let r = 0; r < ROD_COUNT; r++) {
+                const hBead = document.getElementById(`h7-${r}`);
+                hBead.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
+                    if (hBead.setPointerCapture) {
+                        try { hBead.setPointerCapture(e.pointerId); } catch (_) {}
+                    }
+                    dragState = {
+                        type: 'heaven',
+                        rod: r,
+                        beadIdx: 0,
+                        startY: e.clientY,
+                        deltaY: 0,
+                        moved: false,
+                        el: hBead
+                    };
+                    hBead.classList.add('dragging');
+                });
+
+                for (let b = 0; b < 4; b++) {
+                    const eBead = document.getElementById(`e7-${r}-${b}`);
+                    eBead.addEventListener('pointerdown', (e) => {
+                        e.preventDefault();
+                        if (eBead.setPointerCapture) {
+                            try { eBead.setPointerCapture(e.pointerId); } catch (_) {}
+                        }
+                        dragState = {
+                            type: 'earth',
+                            rod: r,
+                            beadIdx: b,
+                            startY: e.clientY,
+                            deltaY: 0,
+                            moved: false,
+                            el: eBead
+                        };
+                        eBead.classList.add('dragging');
+                    });
+                }
+            }
+
+            window.addEventListener('pointermove', (e) => {
+                if (!dragState) return;
+                const dy = e.clientY - dragState.startY;
+                dragState.deltaY = dy;
+                if (Math.abs(dy) > 5) dragState.moved = true;
+
+                const baseOffset = getBeadBaseOffset(dragState.type, dragState.rod, dragState.beadIdx);
+                const clampedDelta = Math.max(-50, Math.min(50, dy));
+                dragState.el.style.transform = `translateY(${baseOffset + clampedDelta}px)`;
+            });
+
+            const finishBeadPointer = () => {
+                if (!dragState) return;
+                const ds = dragState;
+                dragState = null;
+                ds.el.classList.remove('dragging');
+
+                if (ds.type === 'heaven') {
+                    const cur = abacus7[ds.rod].heaven;
+                    if (ds.moved) {
+                        if (ds.deltaY > 10) abacus7[ds.rod].heaven = 1;
+                        else if (ds.deltaY < -10) abacus7[ds.rod].heaven = 0;
+                    } else {
+                        abacus7[ds.rod].heaven = cur === 1 ? 0 : 1;
+                    }
+                    playClickSound(540);
+                } else {
+                    const curEarth = abacus7[ds.rod].earth;
+                    const isActive = ds.beadIdx < curEarth;
+                    if (ds.moved) {
+                        if (ds.deltaY < -10) {
+                            abacus7[ds.rod].earth = Math.max(curEarth, ds.beadIdx + 1);
+                        } else if (ds.deltaY > 10) {
+                            abacus7[ds.rod].earth = Math.min(curEarth, ds.beadIdx);
+                        }
+                    } else {
+                        abacus7[ds.rod].earth = isActive ? ds.beadIdx : ds.beadIdx + 1;
+                    }
+                    playClickSound(420);
+                }
+
+                refreshAbacusDisplay();
+            };
+
+            window.addEventListener('pointerup', finishBeadPointer);
+            window.addEventListener('pointercancel', finishBeadPointer);
+        }
+
+        function getBeadBaseOffset(type, rod, beadIdx) {
+            if (type === 'heaven') {
+                return abacus7[rod].heaven === 1 ? 48 : 0;
+            }
+            return beadIdx < abacus7[rod].earth ? -44 : 0;
+        }
+
+        function getAbacus7Value() {
+            let total = 0;
+            for (let r = 0; r < ROD_COUNT; r++) {
+                const digit = abacus7[r].heaven * 5 + abacus7[r].earth;
+                total = total * 10 + digit;
+            }
+            return total;
+        }
+
+        function setAbacus7Value(num) {
+            const str = String(Math.max(0, Math.floor(num))).padStart(ROD_COUNT, '0').slice(-ROD_COUNT);
+            for (let r = 0; r < ROD_COUNT; r++) {
+                const d = parseInt(str[r], 10);
+                abacus7[r].heaven = d >= 5 ? 1 : 0;
+                abacus7[r].earth = d % 5;
+            }
+            refreshAbacusDisplay();
+        }
+
+        function refreshAbacusDisplay() {
+            for (let r = 0; r < ROD_COUNT; r++) {
+                const st = abacus7[r];
+                const hEl = document.getElementById(`h7-${r}`);
+                if (st.heaven === 1) {
+                    hEl.style.transform = 'translateY(48px)';
+                    hEl.classList.add('active');
+                } else {
+                    hEl.style.transform = 'translateY(0px)';
+                    hEl.classList.remove('active');
+                }
+
+                for (let b = 0; b < 4; b++) {
+                    const eEl = document.getElementById(`e7-${r}-${b}`);
+                    if (b < st.earth) {
+                        eEl.style.transform = 'translateY(-44px)';
+                        eEl.classList.add('active');
+                    } else {
+                        eEl.style.transform = 'translateY(0px)';
+                        eEl.classList.remove('active');
+                    }
+                }
+
+                const digitVal = st.heaven * 5 + st.earth;
+                document.getElementById(`d7-${r}`).textContent = hideValue ? '?' : digitVal;
+            }
+
+            const disp = document.getElementById('abacus-value-display');
+            if (hideValue) {
+                disp.textContent = DICT[lang].hiddenValText;
+            } else {
+                disp.textContent = getAbacus7Value().toLocaleString('en-US');
+            }
+
+            if (activeMode === 'represent' && repTarget !== null && getAbacus7Value() === repTarget) {
+                onRepresentSolved();
+            }
+        }
+
+        function toggleHideValue() {
+            hideValue = !hideValue;
+            const d = DICT[lang];
+            document.getElementById('hide-ico').textContent = hideValue ? '🙈' : '👁️';
+            document.getElementById('hide-txt').textContent = hideValue ? d.showVal : d.hideVal;
+            refreshAbacusDisplay();
+        }
+
+        function generateRandom7RodNumber() {
+            const randVal = Math.floor(Math.random() * 999999) + 1;
+            playClickSound(600);
+            setAbacus7Value(randVal);
+        }
+
+        function reset7RodAbacus() {
+            abacus7 = Array.from({ length: ROD_COUNT }, () => ({ heaven: 0, earth: 0 }));
+            playClickSound(340);
+            refreshAbacusDisplay();
+        }
+
+        // ================= 4. REWARDS & STICKERS SYSTEM (1 POINT PER ANSWER) =================
+        const STORAGE_KEY_POINTS = 'coach_azhar_soroban_points_v1';
+        const MILESTONE_TARGETS = [10, 50, 100, 500];
+
+        function loadSavedPoints() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_POINTS);
+                const parsed = parseInt(raw, 10);
+                return !isNaN(parsed) && parsed >= 0 ? parsed : 0;
+            } catch (_) {
+                return 0;
+            }
+        }
+
+        function savePoints(pts) {
+            try {
+                localStorage.setItem(STORAGE_KEY_POINTS, String(pts));
+            } catch (_) {}
+        }
+
+        function getRewardArtSVG(target, unlocked) {
+            if (!unlocked) {
+                return `
+                    <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none">
+                        <circle cx="40" cy="40" r="34" fill="#1E293B" stroke="#475569" stroke-width="3" stroke-dasharray="5 4"/>
+                        <rect x="27" y="36" width="26" height="20" rx="5" fill="#334155" stroke="#94A3B8" stroke-width="2.5"/>
+                        <path d="M32 36V29C32 24.5817 35.5817 21 40 21C44.4183 21 48 24.5817 48 29V36" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="40" cy="45" r="2.5" fill="#CBD5E1"/>
+                    </svg>
+                `;
+            }
+
+            if (target === 10) {
+                // Rising Star Sticker
+                return `
+                    <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none">
+                        <circle cx="40" cy="40" r="35" fill="#FEF3C7" stroke="#F59E0B" stroke-width="4"/>
+                        <path d="M40 16L46.8 30.2L62.4 32.3L51 43.2L53.8 58.7L40 51.2L26.2 58.7L29 43.2L17.6 32.3L33.2 30.2L40 16Z" fill="#F59E0B" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="34" cy="38" r="2" fill="#0B132B"/>
+                        <circle cx="46" cy="38" r="2" fill="#0B132B"/>
+                        <path d="M36 44C37.5 46 42.5 46 44 44" stroke="#0B132B" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                `;
+            }
+
+            if (target === 50) {
+                // Soroban Champ Sticker
+                return `
+                    <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none">
+                        <circle cx="40" cy="40" r="35" fill="#D1FAE5" stroke="#10B981" stroke-width="4"/>
+                        <rect x="21" y="22" width="38" height="36" rx="7" fill="#065F46" stroke="#FBBF24" stroke-width="2.5"/>
+                        <line x1="23" y1="35" x2="57" y2="35" stroke="#FBBF24" stroke-width="3"/>
+                        <line x1="32" y1="24" x2="32" y2="56" stroke="#A7F3D0" stroke-width="2"/>
+                        <line x1="48" y1="24" x2="48" y2="56" stroke="#A7F3D0" stroke-width="2"/>
+                        <ellipse cx="32" cy="30" rx="5" ry="3" fill="#F59E0B"/>
+                        <ellipse cx="48" cy="42" rx="5" ry="3" fill="#34D399"/>
+                        <ellipse cx="32" cy="49" rx="5" ry="3" fill="#34D399"/>
+                    </svg>
+                `;
+            }
+
+            if (target === 100) {
+                // Legend Sticker + Golden Trophy SVG
+                return `
+                    <svg class="w-20 h-20" viewBox="0 0 90 90" fill="none">
+                        <circle cx="45" cy="45" r="40" fill="#FFFBEB" stroke="#F59E0B" stroke-width="4"/>
+                        <!-- Trophy Handles -->
+                        <path d="M27 28H20C18 28 17 30 17 33C17 39 22 43 28 43" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M63 28H70C72 28 73 30 73 33C73 39 68 43 62 43" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Trophy Cup -->
+                        <path d="M27 23H63V37C63 47 55 54 45 54C35 54 27 47 27 37V23Z" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+                        <!-- Trophy Stem & Base -->
+                        <rect x="41" y="54" width="8" height="11" fill="#D97706"/>
+                        <rect x="31" y="65" width="28" height="7" rx="3" fill="#92400E"/>
+                        <!-- Star on Trophy -->
+                        <path d="M45 29L47.3 33.8L52.6 34.5L48.7 38.2L49.7 43.4L45 40.9L40.3 43.4L41.3 38.2L37.4 34.5L42.7 33.8L45 29Z" fill="#FFFBEB"/>
+                    </svg>
+                `;
+            }
+
+            // 500 Points: Royal Hidden Mystery Gift Box Opened
+            return `
+                <svg class="w-20 h-20" viewBox="0 0 90 90" fill="none">
+                    <circle cx="45" cy="45" r="40" fill="#FFE4E6" stroke="#F43F5E" stroke-width="4"/>
+                    <!-- Crown floating above open box -->
+                    <path d="M31 28L35 19L45 25L55 19L59 28H31Z" fill="#FBBF24" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/>
+                    <!-- Gift Box Body -->
+                    <rect x="24" y="40" width="42" height="30" rx="5" fill="#E11D48" stroke="#881337" stroke-width="2.5"/>
+                    <rect x="41" y="40" width="8" height="30" fill="#FBBF24"/>
+                    <!-- Tilted Open Lid -->
+                    <rect x="21" y="31" width="48" height="9" rx="3" transform="rotate(-8 21 31)" fill="#FB7185" stroke="#881337" stroke-width="2"/>
+                </svg>
+            `;
+        }
+
+        function renderRewardsBoard() {
+            const d = DICT[lang];
+            const grid = document.getElementById('rewards-grid');
+            if (!grid) return;
+
+            const pct = Math.min(100, Math.round((score / 500) * 100));
+            document.getElementById('rew-total-points').textContent = score;
+            document.getElementById('rew-progress-bar').style.width = `${pct}%`;
+            document.getElementById('rew-progress-pct').textContent = `${pct}%`;
+
+            const nextTarget = MILESTONE_TARGETS.find(t => score < t);
+            document.getElementById('rew-next-goal').textContent = nextTarget
+                ? `/ ${nextTarget}`
+                : `• ${d.rewAllDoneTxt}`;
+
+            grid.innerHTML = MILESTONE_TARGETS.map(target => {
+                const unlocked = score >= target;
+                const info = d.milestones[target];
+                const isGift = target === 500;
+                const cardStyle = unlocked
+                    ? 'bg-gradient-to-b from-amber-400/20 to-emerald-500/15 border-amber-300 shadow-lg cursor-pointer hover:scale-[1.02]'
+                    : 'bg-white/5 border-white/10 opacity-75';
+
+                const labelTitle = isGift && !unlocked
+                    ? (lang === 'ar' ? '🎁 هدية خفية (???)' : '🎁 Hidden Gift (???)')
+                    : info.title;
+
+                return `
+                    <div onclick="${unlocked ? `openRewardModal(${target})` : ''}"
+                         class="rounded-2xl border p-4 text-center flex flex-col items-center justify-between transition-all ${cardStyle}">
+                        <div class="text-[11px] font-mono font-extrabold px-2.5 py-0.5 rounded-full ${unlocked ? 'bg-amber-400 text-navyDeep' : 'bg-white/10 text-slate-300'} mb-2">
+                            ${target} pts
+                        </div>
+                        <div class="my-1 flex items-center justify-center">
+                            ${getRewardArtSVG(target, unlocked)}
+                        </div>
+                        <div class="mt-2">
+                            <h4 class="font-extrabold text-sm text-white">${labelTitle}</h4>
+                            <p class="text-[11px] font-bold mt-1 ${unlocked ? 'text-emerald-300' : 'text-slate-400'}">
+                                ${unlocked ? d.rewUnlockedTxt : `${d.rewLockedTxt} (${Math.min(score, target)}/${target})`}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openRewardModal(target) {
+            const d = DICT[lang];
+            const info = d.milestones[target];
+            if (!info) return;
+
+            document.getElementById('reward-modal-art').innerHTML = getRewardArtSVG(target, true);
+            document.getElementById('reward-modal-title').textContent = info.title;
+            document.getElementById('reward-modal-desc').textContent = info.desc;
+
+            const secretBox = document.getElementById('reward-secret-box');
+            if (target === 500) {
+                secretBox.classList.remove('hidden');
+            } else {
+                secretBox.classList.add('hidden');
+            }
+
+            const m = document.getElementById('reward-unlock-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeRewardModal() {
+            const m = document.getElementById('reward-unlock-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function awardSinglePoint() {
+            const prevScore = score;
+            score += 1;
+            savePoints(score);
+            updateGameStats();
+
+            // Check if a milestone (10, 50, 100, 500) was just reached
+            const unlockedNow = MILESTONE_TARGETS.find(t => prevScore < t && score >= t);
+            if (unlockedNow) {
+                playRewardFanfare();
+                setTimeout(() => openRewardModal(unlockedNow), 320);
+            } else {
+                playClickSound(660);
+            }
+        }
+
+        // ================= 5. STRICT SOROBAN STATE SIMULATOR FOR 5 LEVELS =================
+        let activeMode = 'flash';
+        let score = loadSavedPoints();
+        let streak = 0;
+
+        let flashRunning = false;
+        let flashExpectedSum = null;
+        let flashTimerIds = [];
+        let flashAnswerPromptTime = null;
+
+        let roundAttempted = 0;
+        let roundCorrect = 0;
+        let roundTotalResponseSec = 0;
+
+        let repTarget = null;
+        let repSolved = false;
+
+        function registerFlashTimer(id) {
+            flashTimerIds.push(id);
+            return id;
+        }
+
+        function clearAllFlashTimers() {
+            while (flashTimerIds.length > 0) {
+                clearTimeout(flashTimerIds.pop());
+            }
+        }
+
+        function getSelectedLevel() {
+            return document.getElementById('curriculum-level').value;
+        }
+
+        function updateLevelRuleBanner() {
+            const lvl = getSelectedLevel();
+            const info = DICT[lang].levels[lvl];
+            document.getElementById('level-rule-text').textContent = info.rule;
+            document.getElementById('cert-out-badge').textContent = info.badge;
+        }
+
+        function syncSubToggleLabel() {
+            const checked = document.getElementById('flash-include-sub').checked;
+            document.getElementById('flash-sub-status').textContent = checked
+                ? DICT[lang].subEnabledTxt
+                : DICT[lang].subDisabledTxt;
+        }
+
+        function sanitizeFlashSpeed() {
+            const inp = document.getElementById('flash-speed-sec');
+            let v = parseFloat(inp.value);
+            if (isNaN(v)) v = 1.2;
+            v = Math.max(0.4, Math.min(3.0, Math.round(v * 10) / 10));
+            inp.value = v.toFixed(1);
+            highlightActiveSpeedPreset(v);
+            return v;
+        }
+
+        function stepFlashSpeed(delta) {
+            const cur = sanitizeFlashSpeed();
+            const next = Math.max(0.4, Math.min(3.0, Math.round((cur + delta) * 10) / 10));
+            document.getElementById('flash-speed-sec').value = next.toFixed(1);
+            highlightActiveSpeedPreset(next);
+        }
+
+        function setFlashSpeedPreset(sec) {
+            document.getElementById('flash-speed-sec').value = sec.toFixed(1);
+            highlightActiveSpeedPreset(sec);
+        }
+
+        function highlightActiveSpeedPreset(sec) {
+            const map = [
+                { id: 'preset-fast', val: 0.6 },
+                { id: 'preset-med', val: 1.2 },
+                { id: 'preset-slow', val: 2.0 }
+            ];
+            map.forEach(item => {
+                const el = document.getElementById(item.id);
+                if (Math.abs(sec - item.val) < 0.05) {
+                    el.className = 'flex-1 py-1 rounded-lg bg-amber-400 text-navyDeep text-[10px] font-extrabold transition-colors';
+                } else {
+                    el.className = 'flex-1 py-1 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-navyDeep text-[10px] font-bold transition-colors';
+                }
+            });
+        }
+
+        function getFlashOperationsCount() {
+            const inp = document.getElementById('flash-ops-count');
+            let n = parseInt(inp.value, 10);
+            if (isNaN(n)) n = 5;
+            n = Math.max(3, Math.min(15, n));
+            inp.value = n;
+            return n;
+        }
+
+        function sanitizeFlashOps() {
+            const n = getFlashOperationsCount();
+            if (!flashRunning) {
+                document.getElementById('flash-step-counter').textContent = `0 / ${n}`;
+            }
+            return n;
+        }
+
+        function stepFlashOps(delta) {
+            const cur = getFlashOperationsCount();
+            const next = Math.max(3, Math.min(15, cur + delta));
+            document.getElementById('flash-ops-count').value = next;
+            if (!flashRunning) {
+                document.getElementById('flash-step-counter').textContent = `0 / ${next}`;
+            }
+        }
+
+        function isDirectSingleRodMove(rodVal, delta) {
+            const next = rodVal + delta;
+            if (next < 0 || next > 9) return false;
+            const curH = rodVal >= 5 ? 1 : 0;
+            const curE = rodVal % 5;
+            const nxtH = next >= 5 ? 1 : 0;
+            const nxtE = next % 5;
+            if (delta > 0) {
+                return nxtH >= curH && nxtE >= curE;
+            } else {
+                return nxtH <= curH && nxtE <= curE;
+            }
+        }
+
+        function generateValidatedSorobanSteps(level, opsCount, allowSub) {
+            const steps = [];
+            let state = 0;
+
+            for (let i = 0; i < opsCount; i++) {
+                let candidates = [];
+
+                if (level === 'level0') {
+                    for (let d = 1; d <= 4; d++) {
+                        if (state + d <= 4) candidates.push(d);
+                        if (allowSub && i > 0 && state - d >= 0) candidates.push(-d);
+                    }
+                } else if (level === 'level1') {
+                    for (let d = 1; d <= 9; d++) {
+                        if (isDirectSingleRodMove(state, d)) candidates.push(d);
+                        if (allowSub && i > 0 && isDirectSingleRodMove(state, -d)) candidates.push(-d);
+                    }
+                } else if (level === 'level2') {
+                    const tensDigit = Math.floor(state / 10);
+                    for (let t = 1; t <= 9; t++) {
+                        if (isDirectSingleRodMove(tensDigit, t)) candidates.push(t * 10);
+                        if (allowSub && i > 0 && isDirectSingleRodMove(tensDigit, -t)) candidates.push(-(t * 10));
+                    }
+                } else if (level === 'level3') {
+                    const sfMoves = [];
+                    const directMoves = [];
+                    for (let d = 1; d <= 4; d++) {
+                        if (state + d <= 9) {
+                            if (state < 5 && state + d >= 5) sfMoves.push(d);
+                            else if (isDirectSingleRodMove(state, d)) directMoves.push(d);
+                        }
+                        if (allowSub && i > 0 && state - d >= 0) {
+                            if (state >= 5 && state - d < 5) sfMoves.push(-d);
+                            else if (isDirectSingleRodMove(state, -d)) directMoves.push(-d);
+                        }
+                    }
+                    candidates = sfMoves.length > 0 ? sfMoves : directMoves;
+                } else {
+                    const bfMoves = [];
+                    const setupMoves = [];
+                    const u = state % 10;
+                    const t = Math.floor(state / 10);
+
+                    for (let d = 1; d <= 9; d++) {
+                        if (state + d <= 99 && u + d >= 10 && isDirectSingleRodMove(t, 1)) {
+                            bfMoves.push(d);
+                        }
+                        if (allowSub && i > 0 && state - d >= 0 && u - d < 0 && isDirectSingleRodMove(t, -1)) {
+                            bfMoves.push(-d);
+                        }
+                        if (state + d <= 99 && u + d <= 9 && isDirectSingleRodMove(u, d)) {
+                            setupMoves.push(d);
+                        }
+                        if (allowSub && i > 0 && state - d >= 0 && u - d >= 0 && isDirectSingleRodMove(u, -d)) {
+                            setupMoves.push(-d);
+                        }
+                    }
+                    candidates = bfMoves.length > 0 ? bfMoves : setupMoves;
+                }
+
+                if (candidates.length === 0) {
+                    if (level === 'level2') {
+                        candidates.push(state <= 40 ? 10 : -10);
+                    } else {
+                        candidates.push(state <= 4 ? 1 : -1);
+                    }
+                }
+
+                if (steps.length > 0 && candidates.length > 1) {
+                    const lastStep = steps[steps.length - 1];
+                    const nonRepeat = candidates.filter(c => c !== lastStep);
+                    if (nonRepeat.length > 0) candidates = nonRepeat;
+                }
+
+                const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+                state += chosen;
+                steps.push(chosen);
+            }
+
+            return { steps, total: state };
+        }
+
+        function stopFlashSequence(showStoppedMessage = true) {
+            clearAllFlashTimers();
+            flashRunning = false;
+            flashExpectedSum = null;
+            flashAnswerPromptTime = null;
+
+            const startBtn = document.getElementById('btn-start-flash');
+            startBtn.disabled = false;
+            startBtn.classList.remove('opacity-50');
+
+            const ops = getFlashOperationsCount();
+            document.getElementById('flash-display-num').textContent = '?';
+            document.getElementById('flash-progress-bar').style.width = '0%';
+            document.getElementById('flash-step-counter').textContent = `0 / ${ops}`;
+            document.getElementById('flash-step-txt').textContent = showStoppedMessage ? DICT[lang].flashStopped : DICT[lang].flashReady;
+            document.getElementById('flash-status-msg').textContent = DICT[lang].flashStatusIdle;
+        }
+
+        function runFlashSequence() {
+            if (flashRunning) return;
+            clearAllFlashTimers();
+
+            flashRunning = true;
+            flashExpectedSum = null;
+            flashAnswerPromptTime = null;
+
+            const d = DICT[lang];
+            const startBtn = document.getElementById('btn-start-flash');
+            startBtn.disabled = true;
+            startBtn.classList.add('opacity-50');
+
+            document.getElementById('flash-answer-input').value = '';
+            document.getElementById('flash-status-msg').textContent = d.flashStatusWatch;
+
+            const opsCount = getFlashOperationsCount();
+            const speedSec = sanitizeFlashSpeed();
+            const allowSub = document.getElementById('flash-include-sub').checked;
+            const { steps, total } = generateValidatedSorobanSteps(getSelectedLevel(), opsCount, allowSub);
+
+            const stepTotalMs = Math.round(speedSec * 1000);
+            const visibleMs = Math.max(240, Math.round(stepTotalMs * 0.78));
+            const blankGapMs = Math.max(80, stepTotalMs - visibleMs);
+
+            const screen = document.getElementById('flash-display-num');
+            const stepTxt = document.getElementById('flash-step-txt');
+            const stepCounter = document.getElementById('flash-step-counter');
+            const bar = document.getElementById('flash-progress-bar');
+
+            let idx = 0;
+
+            function showNextStep() {
+                if (!flashRunning) return;
+
+                if (idx < steps.length) {
+                    const val = steps[idx];
+                    const stepNum = idx + 1;
+                    const pct = Math.round((stepNum / steps.length) * 100);
+
+                    stepTxt.textContent = lang === 'ar'
+                        ? `الخطوة ${stepNum} من ${steps.length} (${speedSec.toFixed(1)}s)`
+                        : `Step ${stepNum} of ${steps.length} (${speedSec.toFixed(1)}s)`;
+                    stepCounter.textContent = `${stepNum} / ${steps.length}`;
+                    bar.style.width = `${pct}%`;
+
+                    screen.classList.remove('flash-appear');
+                    void screen.offsetWidth;
+                    screen.classList.add('flash-appear');
+                    screen.textContent = val > 0 ? `+${val}` : `${val}`;
+                    playClickSound(520);
+
+                    idx++;
+                    registerFlashTimer(setTimeout(() => {
+                        if (!flashRunning) return;
+                        if (idx < steps.length) {
+                            screen.textContent = '';
+                            registerFlashTimer(setTimeout(showNextStep, blankGapMs));
+                        } else {
+                            showNextStep();
+                        }
+                    }, visibleMs));
+                } else {
+                    stepTxt.textContent = d.flashDone;
+                    stepCounter.textContent = `${steps.length} / ${steps.length}`;
+                    bar.style.width = '100%';
+                    screen.textContent = '=?';
+
+                    flashExpectedSum = total;
+                    flashAnswerPromptTime = performance.now();
+                    flashRunning = false;
+
+                    startBtn.disabled = false;
+                    startBtn.classList.remove('opacity-50');
+                    document.getElementById('flash-status-msg').textContent = d.flashStatusAnswer;
+                    document.getElementById('flash-answer-input').focus();
+                }
+            }
+
+            showNextStep();
+        }
+
+        function appendDigitToAnswer(digit) {
+            const inp = document.getElementById('flash-answer-input');
+            if (inp.value.length < 6) {
+                inp.value += digit;
+            }
+        }
+
+        function backspaceAnswer() {
+            const inp = document.getElementById('flash-answer-input');
+            inp.value = inp.value.slice(0, -1);
+        }
+
+        function clearAnswerInput() {
+            document.getElementById('flash-answer-input').value = '';
+        }
+
+        function checkFlashSum() {
+            if (flashRunning || flashExpectedSum === null) return;
+            const raw = document.getElementById('flash-answer-input').value.trim();
+            if (raw === '') return;
+            const ans = parseInt(raw, 10);
+            if (isNaN(ans)) return;
+
+            const responseSec = flashAnswerPromptTime
+                ? Math.max(0.2, (performance.now() - flashAnswerPromptTime) / 1000)
+                : 1.0;
+
+            roundAttempted += 1;
+            roundTotalResponseSec += responseSec;
+
+            if (ans === flashExpectedSum) {
+                roundCorrect += 1;
+                streak += 1;
+                awardSinglePoint();
+                document.getElementById('flash-status-msg').innerHTML = lang === 'ar'
+                    ? `<span class="text-emerald-300 font-extrabold">🎉 ممتاز! الإجابة الصحيحة ${flashExpectedSum} (+1 نقطة • ${responseSec.toFixed(1)}s)</span>`
+                    : `<span class="text-emerald-300 font-extrabold">🎉 Great job! Correct answer is ${flashExpectedSum} (+1 pt • ${responseSec.toFixed(1)}s)</span>`;
+            } else {
+                streak = 0;
+                updateGameStats();
+                document.getElementById('flash-status-msg').innerHTML = lang === 'ar'
+                    ? `<span class="text-rose-300 font-bold">الناتج الصحيح هو ${flashExpectedSum}. اضغط "بدء الوميض" لجولة جديدة!</span>`
+                    : `<span class="text-rose-300 font-bold">The correct answer was ${flashExpectedSum}. Press Start Flash to try again!</span>`;
+            }
+
+            flashExpectedSum = null;
+            flashAnswerPromptTime = null;
+        }
+
+        function onLevelChange() {
+            updateLevelRuleBanner();
+            stopFlashSequence(false);
+            if (activeMode === 'represent') {
+                newRepresentChallenge();
+            }
+        }
+
+        function setGameMode(mode) {
+            activeMode = mode;
+            const tFlash = document.getElementById('tab-flash');
+            const tRep = document.getElementById('tab-represent');
+            const pFlash = document.getElementById('game-mode-flash');
+            const pRep = document.getElementById('game-mode-represent');
+
+            if (mode === 'flash') {
+                tFlash.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-navyDeep text-white shadow transition-all';
+                tRep.className = 'flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-navyDeep transition-all';
+                pFlash.classList.remove('hidden');
+                pRep.classList.add('hidden');
+            } else {
+                stopFlashSequence(false);
+                tRep.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-navyDeep text-white shadow transition-all';
+                tFlash.className = 'flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-navyDeep transition-all';
+                pRep.classList.remove('hidden');
+                pFlash.classList.add('hidden');
+                if (repTarget === null) newRepresentChallenge();
+            }
+        }
+
+        function updateGameStats() {
+            document.getElementById('val-score').textContent = score;
+            document.getElementById('nav-points-badge').textContent = score;
+            document.getElementById('val-streak').textContent = `${streak}🔥`;
+
+            const nextTarget = MILESTONE_TARGETS.find(t => score < t) || 500;
+            document.getElementById('val-solved').textContent = `${score}/${nextTarget}`;
+            document.getElementById('cert-out-pts').textContent = `${score} pts`;
+
+            const acc = roundAttempted > 0 ? Math.round((roundCorrect / roundAttempted) * 100) : 0;
+            const avgSec = roundAttempted > 0 ? (roundTotalResponseSec / roundAttempted).toFixed(1) : '0.0';
+
+            document.getElementById('sum-val-accuracy').textContent = `${acc}%`;
+            document.getElementById('sum-val-total').textContent = `${roundCorrect} / ${roundAttempted}`;
+            document.getElementById('sum-val-speed').textContent = `${avgSec}s`;
+
+            renderRewardsBoard();
+        }
+
+        // --- Mode B: Abacus Represent ---
+        function newRepresentChallenge() {
+            reset7RodAbacus();
+            repSolved = false;
+            const lvl = getSelectedLevel();
+
+            if (lvl === 'level0') {
+                repTarget = Math.floor(Math.random() * 4) + 1;
+            } else if (lvl === 'level1') {
+                repTarget = Math.floor(Math.random() * 9) + 1;
+            } else if (lvl === 'level2') {
+                repTarget = (Math.floor(Math.random() * 9) + 1) * 10;
+            } else if (lvl === 'level3') {
+                repTarget = Math.floor(Math.random() * 5) + 5;
+            } else {
+                repTarget = Math.floor(Math.random() * 89) + 11;
+            }
+
+            document.getElementById('rep-target-num').textContent = repTarget;
+            document.getElementById('rep-status-msg').textContent = lang === 'ar'
+                ? `اسحب أو اضغط الخرزات لتكوين الرقم ${repTarget}`
+                : `Slide or tap beads on the abacus to form ${repTarget}`;
+        }
+
+        function onRepresentSolved() {
+            if (repSolved) return;
+            repSolved = true;
+            streak += 1;
+            awardSinglePoint();
+            document.getElementById('rep-status-msg').innerHTML = lang === 'ar'
+                ? `<span class="text-emerald-300 font-extrabold">🌟 رائع! مثّلت الرقم ${repTarget} بنجاح (+1 نقطة)</span>`
+                : `<span class="text-emerald-300 font-extrabold">🌟 Awesome! You represented ${repTarget} accurately (+1 pt)</span>`;
+        }
+
+        function verifyRepresentChallenge() {
+            if (repTarget === null) {
+                newRepresentChallenge();
+                return;
+            }
+            const cur = getAbacus7Value();
+            if (cur === repTarget) {
+                onRepresentSolved();
+            } else {
+                streak = 0;
+                updateGameStats();
+                document.getElementById('rep-status-msg').innerHTML = lang === 'ar'
+                    ? `<span class="text-rose-300 font-bold">العداد يظهر الآن ${cur}، المطلوب ${repTarget}.</span>`
+                    : `<span class="text-rose-300 font-bold">Abacus currently shows ${cur}, target is ${repTarget}.</span>`;
+            }
+        }
+
+        // ================= 6. CHAMPION CERTIFICATE & WHATSAPP BOOKING =================
+        function openCertModal() {
+            const m = document.getElementById('cert-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeCertModal() {
+            const m = document.getElementById('cert-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function syncCertificatePreview() {
+            const val = document.getElementById('cert-name-input').value.trim();
+            document.getElementById('cert-out-name').textContent = val || DICT[lang].certDefaultName;
+        }
+
+        function submitBookingToWhatsApp() {
+            const nameEl = document.getElementById('child-name');
+            const ageEl = document.getElementById('child-age');
+            const errEl = document.getElementById('form-err');
+
+            const childName = nameEl.value.trim();
+            const childAge = ageEl.value.trim();
+            if (!childName || !childAge) {
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            const lvlSel = document.getElementById('child-level');
+            const lvlText = lvlSel.options[lvlSel.selectedIndex].text;
+
+            const message = lang === 'ar'
+                ? `🧮 *حجز جديد - أكاديمية Coach Azhar*\n` +
+                  `• *اسم الطفل:* ${childName}\n` +
+                  `• *العمر:* ${childAge}\n` +
+                  `• *المستوى:* ${lvlText}\n` +
+                  `• *نقاط التدريب:* ${score} نقطة\n` +
+                  `برجاء التواصل لتأكيد الموعد.`
+                : `🧮 *New Booking - Coach Azhar Academy*\n` +
+                  `• *Child's Name:* ${childName}\n` +
+                  `• *Age:* ${childAge}\n` +
+                  `• *Level:* ${lvlText}\n` +
+                  `• *Practice Score:* ${score} pts\n` +
+                  `Please share available session times.`;
+
+            window.open(`https://wa.me/201023101605?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            build7RodAbacus();
+            applyLanguage('ar');
+            updateGameStats();
+        });
+    </script>
+</body>
+</html>
